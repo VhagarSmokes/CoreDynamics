@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 185">
+<defs>
+<linearGradient id="paper" x2="0" y2="1"><stop stop-color="#a3af99"/><stop offset=".23" stop-color="#ffffea"/><stop offset=".55" stop-color="#dbe1c6"/><stop offset="1" stop-color="#596f5f"/></linearGradient>
+<linearGradient id="web" x2="1" y2=".3"><stop stop-color="#536f5e"/><stop offset=".58" stop-color="#e4ebd1"/><stop offset="1" stop-color="#adc4a4"/></linearGradient>
+<pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" stroke="#b5d8bb" fill="none" opacity=".2"/></pattern>
+<g id="roll"><path d="M0 -58H132A38 58 0 0 1 132 58H0" fill="url(#paper)"/><ellipse rx="38" ry="58" fill="#ecedd4"/><g stroke="#b9bca4" fill="none" stroke-width=".6"><ellipse rx="36" ry="55"/><ellipse rx="33" ry="51"/><ellipse rx="28" ry="44"/><ellipse rx="25" ry="39"/><ellipse rx="22" ry="34"/><ellipse rx="17" ry="27"/><ellipse rx="13" ry="20"/></g><ellipse rx="11" ry="17" fill="#ad8960"/><ellipse rx="9" ry="14" fill="#27372a"/><path d="M-6 -10Q8 -6 1 13Q13 6 7 -8Q2 -18 -6 -10" fill="#716143"/></g></defs>
+<rect width="380" height="185" fill="url(#grid)"/><g transform="translate(230 138) rotate(-16)"><use href="#roll"/><use href="#roll" transform="translate(-49 -69)"/><path d="M-41 53Q-110 61 -146 26T-280 27L-154 25Q-119 12 -82 28T78 53Z" fill="url(#web)"/><use href="#roll" transform="translate(-42 -5)"/></g></svg>
