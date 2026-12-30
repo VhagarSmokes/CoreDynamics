@@ -8,7 +8,7 @@ A paper mill can increase output and still lose money. CoreDynamics compares the
 
 ## Explore the line
 
-Drag the machine or pick one of four process stages. The model illustrates roll arrangement, not an instrumented plant. In **Roller CAD**, vary the face and journal dimensions to see the axial section and solid steel mass update together.
+Drag the machine to rotate, use Explode to separate the assemblies or select a roll to preview a change in daily profit. The trial slider compares one input against your current simulator case. Apply transfers that input to the simulator. The model illustrates roll arrangement, not an instrumented plant. In **Roller CAD**, vary the face and journal dimensions to see the axial section and solid steel mass update together.
 
 [Reference STEP](Roller.step) · [Geometry generator](design.py)
 

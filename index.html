@@ -10,20 +10,21 @@
 <section hidden id="saved"><h1>Saved cases</h1><p>Stored in this browser. Load a case to edit it or use it as your baseline.</p><div id="cases"></div></section>
 <section hidden class="panel notes"><h1>How the model works</h1><p>CoreDynamics estimates a paper machine’s operating result over one 24-hour day. The initial values are illustrative, not plant readings. All prices are in Indian rupees. One lakh is ₹100,000.</p><h2>Production</h2><p>Gross tonnes = machine rate × (24 − downtime minutes / 60). Saleable tonnes = gross tonnes × (1 − reject percentage / 100). All saleable output is assumed sold.</p><h2>Operating profit</h2><p>Revenue = saleable tonnes × selling price. Each gross tonne consumes fibre, chemicals, electricity and steam, including rejects. Daily profit subtracts those costs, fixed costs and any added operating cost from revenue. Break-even selling price equals total cost per saleable tonne.</p><p>Downtime has no variable energy load here. Rejects have zero recovery value. Taxes, financing, capital costs, inventory changes and machine interactions are excluded. This is a planning estimate, not a process controller.</p><h2>Comparisons</h2><p>Each improvement changes one variable at a time, capped at the slider minimum. A percentage point (pp) is an absolute change in rejection rate. Savings exclude new implementation costs unless you add them under Prices &amp; costs. The sensitivity curve recomputes profit at each setting. The baseline stays fixed until you replace it. Reset restores the current inputs to that baseline.</p><button id="factory">Restore example and baseline</button></section>
 <section id="mill">
-<div class="heading"><div><small>PM–01 &nbsp; / &nbsp; PRODUCTION</small><h1>Mill overview</h1></div><div class="actions"><button id="sample">Restore sample</button><button id="template">CSV template</button><button class="dark" id="upload">↑ Import CSV</button><input hidden type="file" id="file" accept=".csv"></div></div>
-<p id="source"></p><div id="kpis"></div>
-<div class="duo"><div class="machine">
-<div class="line"><small>01 — PAPER LINE &nbsp; / &nbsp; 3D</small><button id="home">Reset view</button></div>
+<div class="heading"><div><small>PROCESS EXPLORER &nbsp; / &nbsp; PM–01</small><h1>Paper machine</h1></div><div class="actions"><button id="sample">Restore sample</button><button id="template">CSV template</button><button class="dark" id="upload">↑ Import CSV</button><input hidden type="file" id="file" accept=".csv"></div></div>
+
+<div class="duo assembly"><div class="machine">
+<div class="line"><small>3D ASSEMBLY</small><div class="actions"><button id="split">Explode</button><button id="zoom">Zoom +</button><button id="home">Reset</button></div></div>
 <canvas id="scene" tabindex="0" aria-label="Paper machine. Drag or use arrow keys to orbit."></canvas>
 <div id="stages"></div></div>
 <div class="panel inspect"><small id="stageNo"></small><h2 id="stageName"></h2><p id="desc"></p>
-<button class="dark" onclick="tab(4)">Design a roller &nbsp; →</button> <button onclick="tab(0)">Simulator →</button>
-<p>Drag the model to rotate. Select a component to inspect its role.</p></div></div>
+<div id="trial"><label class="line"><span id="variable"></span><b id="setting"></b></label><input type="range" id="trialRange" aria-labelledby="variable"><div class="line"><span>Daily profit change</span><b id="impact"></b></div></div>
+<div class="actions"><button class="dark" id="applyTrial">Apply to simulator →</button><button onclick="tab(4)">Roller CAD</button></div></div></div>
+<div class="line history"><h2>Production history</h2><p id="source"></p></div><div id="kpis"></div>
 <div class="duo"><div class="panel"><div class="line"><h2>Saleable output</h2><button id="forecastCSV">↓ Forecast</button></div><p>Tonnes per day · last 35 days and next 7</p><div id="plot"></div><div class="legend"><span>● Recorded series</span><span style="color:#ae570c">┄ Projection</span><span id="outlier"></span></div></div>
 <div class="panel"><small>FORECAST BENCHMARK</small><h2 id="winner"></h2><div id="scores"></div><details><summary>How this works</summary><p>Ridge regression uses yesterday, one week ago and the trailing weekly average. We hold out the final 14 days for one-day predictions and compare mean absolute error against repeating last week. The lower-error method refits on all days and projects recursively. Accuracy can decline with horizon. Orange dots mark values more than two historical standard deviations from the overall mean.</p></details></div></div>
 <h2>From the mill floor</h2><p>Historical references · select a photo to enlarge</p><div id="photos"></div>
 </section>
-<section id="design" hidden><div class="heading"><div><small>MECHANICAL DESIGN &nbsp; / &nbsp; R–01</small><h1>Roller studio</h1></div><button onclick="tab(3)">← Mill overview</button></div>
+<section id="design" hidden><div class="heading"><div><small>MECHANICAL DESIGN &nbsp; / &nbsp; R–01</small><h1>Roller studio</h1></div><button onclick="tab(3)">← Paper machine</button></div>
 <div class="layout"><aside class="panel"><h2>Solid steel roll</h2><p>All dimensions in millimetres</p><div id="dims"></div><button id="defaultRoll">Reset dimensions</button></aside>
 <div><div class="machine"><div class="line"><small>3D &nbsp; / &nbsp; DRAG TO ROTATE</small><button id="straight">Side view</button></div><canvas id="roll" tabindex="0" aria-label="Rotate roller with arrow keys"></canvas><div id="mass"></div></div>
 <div class="panel"><h2>Axial section · mm</h2><div id="drawing"></div>
@@ -32,4 +33,4 @@
 <p>Concept geometry only. Assumes solid steel at 7,850 kg/m³. Excludes bearings, fillets, fits, deflection and speed limits. No manufacturing approval.</p></div></div></div></section>
 <footer>CoreDynamics &nbsp; / &nbsp; Paper mill simulator<span>Illustrative model · INR · Metric tonnes</span></footer></main>
 <dialog><form id="form"><h2>Save current case</h2><label>Case name<input required maxlength="48" id="name" placeholder="e.g. Lower steam use"></label><div class="actions"><button type="button" id="cancel">Cancel</button><button class="dark">Save case</button></div></form></dialog><div id="toast" role="status"></div>
-<script src="model.js"></script><script src="app.js"></script><script src="forecast.js"></script><script src="studio.js"></script><script src="dashboard.js"></script></body></html>
+<script src="model.js"></script><script src="app.js"></script><script src="forecast.js"></script><script src="line.js"></script><script src="studio.js"></script><script src="dashboard.js"></script></body></html>

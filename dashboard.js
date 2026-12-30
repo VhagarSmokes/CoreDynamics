@@ -7,7 +7,7 @@ const csvOf=rows=>[schema,...rows.map(r=>r.join(','))].join('\n')
 function dashboard(series,sample){
  const {scores,best,future,flags}=forecast(series)
  const recent=series.slice(-35),y=recent.concat(future).map(r=>r[1])
- $('source').textContent=(sample?'Synthetic sample':'Local CSV')+' · '+series.length+' days · '+series[0][0]+' — '+series.at(-1)[0]+' · Simulator inputs are separate'
+ $('source').textContent=(sample?'Synthetic sample':'Local CSV')+' · '+series.length+' days · '+series[0][0]+' — '+series.at(-1)[0]+' · Independent of simulation'
  const last=mean(y.slice(28,35)),prev=mean(y.slice(21,28))
  $('kpis').innerHTML=[['Latest output',num(y[34],1)+' t'],['7-day average',num(last,1)+' t'],['Week on week',prev?(last>=prev?'+':'')+num(100*(last-prev)/prev,1)+'%':'—'],['Next 7 days',num(mean(y.slice(35))*7,1)+' t']].map(([l,v])=>'<div class="panel">'+l+'<b>'+v+'</b></div>').join('')
  const names=['Ridge regression','Weekly baseline']

@@ -11,6 +11,7 @@ function inspect(i){
  $('stageName').textContent=stages[i][0]
  $('desc').textContent=stages[i][1]
  Array.from($('stages').children).forEach((b,k)=>b.classList.toggle('chosen',i===k))
+ stageTrial()
  lineView.draw()
 }
 // Orthographic projection. Generate a closed cylinder mesh for each roll.
@@ -71,12 +72,7 @@ function viewport(id,parts){
  window.addEventListener('resize',draw)
  return {draw,reset:(y,p)=>{yaw=y;pitch=p;draw()}}
 }
-const lineView=viewport('scene',()=>[
- ...[-4.9,-4.15,-3.4,-2.65].map(x=>[x,-.3,0,.35,2.8,0]),
- ...[-.59,.59].map(y=>[-1.55,y,0,.58,2.8,1]),
- ...Array.from({length:5},(_,i)=>[-.31+i*.81,i%2?.53:-.53,0,.62,2.8,2]),
- [4.29,0,0,1.03,2.8,3]
-])
+const lineView=paperLine()
 $('home').onclick=()=>lineView.reset(.43,.34)
 stages.forEach(([name],i)=>{const b=document.createElement('button');b.textContent='0'+(i+1)+' '+name;b.onclick=()=>inspect(i);$('stages').append(b)})
 inspect(1)
@@ -137,3 +133,20 @@ def run(context):
     except Exception:
         app.userInterface.messageBox(traceback.format_exc())
 `)
+
+// A preview never changes the simulator until explicitly applied.
+function stageTrial(){
+ const [index,change]=[[2,1],[4,.1],[3,50],[1,30]][selected]
+ const [key,label,unit,min,max,step]=fields[index]
+ const slider=$('trialRange')
+ Object.assign(slider,{min,max,step,value:Math.max(min,a[key]-change)})
+ $('variable').textContent=label
+ slider.oninput=()=>{
+  const trial={...a,[key]:+slider.value}
+  const gain=calc(trial).profit-calc(a).profit
+  $('impact').textContent=(gain>0?'+':'')+money(gain)
+  $('setting').textContent=num(a[key],2)+' → '+num(trial[key],2)+' '+unit
+ }
+ slider.oninput()
+ $('applyTrial').onclick=()=>{a[key]=+slider.value;sync();tab(0)}
+}
