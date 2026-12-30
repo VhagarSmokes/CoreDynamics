@@ -3,8 +3,8 @@ let a={...initial},base={...a},cases=[],timer
 try{cases=JSON.parse(localStorage.getItem('mill-v1')||'[]').filter(c=>typeof c.name==='string'&&calc(c.a))}catch{}
 function notify(s){$('toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',2800)}
 function persist(){try{localStorage.setItem('mill-v1',JSON.stringify(cases));return true}catch{notify('Local storage unavailable. Export CSV instead.');return false}}
-function tab(i){document.querySelectorAll('main>section').forEach((s,k)=>s.hidden=k!==i);document.querySelectorAll('nav button').forEach((b,k)=>b.classList.toggle('active',i===k));if(i===1)list();window.scrollTo(0,0)}
-document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>tab(i))
+function tab(i){document.querySelectorAll('main>section').forEach((s,k)=>s.hidden=k!==i);document.querySelectorAll('nav button').forEach((b,k)=>b.classList.toggle('active',i===+b.dataset.tab));if(i===1)list();window.scrollTo(0,0);window.dispatchEvent(new Event("resize"))}
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>tab(+b.dataset.tab))
 fields.forEach(([k,label,unit,min,max,step],i)=>{
  const box=document.createElement('div');box.className='field'
  box.innerHTML='<label for="'+k+'">'+label+'</label><div class="line"><input type="number" id="'+k+'" min="'+min+'" max="'+max+'" step="any"><span>'+unit+'</span></div><input type="range" aria-label="'+label+' slider" id="r'+k+'" min="'+min+'" max="'+max+'" step="'+step+'">'

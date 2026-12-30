@@ -13,3 +13,21 @@ assert.ok(Math.abs(calc({...initial,price:r.unit}).profit)<1e-6)
 assert.equal(options(initial)[0].label,'Rejects −1 pp')
 assert.ok(Math.abs(options(initial)[0].gain-145200)<1e-6)
 console.log('11 checks passed')
+
+const forecasting=require('./forecast')
+const sample=forecasting.sampleSeries()
+const verify=require('node:assert/strict')
+const header='date,saleable_t\n'
+const csv=rows=>header+rows.join('\n')
+verify.deepEqual(forecasting.parseSeries(csv(sample)),sample)
+for(const bad of [sample.slice(0,20),sample.filter((_,i)=>i!==30),[...sample,[sample.at(-1)[0],1]],sample.map(([d])=>[d,-1])]){
+ verify.throws(()=>forecasting.parseSeries(csv(bad)))
+}
+const result=forecasting.forecast(sample)
+verify.equal(result.future.length,7)
+verify.equal(result.future[0][0],'2026-04-09')
+verify.ok(result.scores[0]<result.scores[1])
+const flat=forecasting.forecast(sample.map(([d])=>[d,100]))
+verify.deepEqual(flat.scores,[0,0])
+verify.ok(flat.future.every(r=>r[1]===100))
+console.log('CSV and forecast tests passed')
