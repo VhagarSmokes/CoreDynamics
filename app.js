@@ -3,7 +3,7 @@ let a={...initial},base={...a},cases=[],timer
 try{cases=JSON.parse(localStorage.getItem('mill-v1')||'[]').filter(c=>typeof c.name==='string'&&calc(c.a))}catch{}
 function notify(s){$('toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',2800)}
 function persist(){try{localStorage.setItem('mill-v1',JSON.stringify(cases));return true}catch{notify('Local storage unavailable. Export CSV instead.');return false}}
-function tab(i){document.querySelectorAll('main>section').forEach((s,k)=>s.hidden=k!==i);document.querySelectorAll('nav button').forEach((b,k)=>b.classList.toggle('active',i===+b.dataset.tab));if(i===1)list();if(i===3)stageTrial();window.scrollTo(0,0);window.dispatchEvent(new Event("resize"))}
+function tab(i){document.querySelectorAll('main>section').forEach((s,k)=>s.hidden=k!==i);document.querySelectorAll('nav button').forEach((b,k)=>b.classList.toggle('active',i===+b.dataset.tab));if(i===1){list();window.compareCases?.()};if(i===3){stageTrial();window.renderFlow?.()};window.scrollTo(0,0);window.dispatchEvent(new Event("resize"))}
 document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>tab(+b.dataset.tab))
 fields.forEach(([k,label,unit,min,max,step],i)=>{
  const box=document.createElement('div');box.className='field'
@@ -24,9 +24,9 @@ function chart(r){
  let s='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Profit in lakh rupees by '+k+'"><defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#65be90" stop-opacity=".32"/><stop offset="1" stop-color="#65be90" stop-opacity=".03"/></linearGradient></defs>'
  for(let i=0;i<=4;i++){let val=bottom+(top-bottom)*i/4,y=Y(val),x=min+(hi-min)*i/4;s+='<path d="M46 '+y+'H'+X(hi)+'" stroke="#e1e8e3"/><text x="39" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#61766e">'+num(val,1)+'</text><text x="'+X(x)+'" y="'+(h-12)+'" font-size="11" text-anchor="middle" fill="#61766e">'+num(x,1)+'</text>'}
  const path='M46 '+Y(l)+'L'+X(hi)+' '+Y(u)
- s+='<path d="'+path+'V'+Y(bottom)+'H46Z" fill="url(#fade)"/><path d="'+path+'" stroke="#127358" stroke-width="3" fill="none"/>'
+ s+='<path d="'+path+'V'+Y(bottom)+'H46Z" fill="url(#fade)"/><path d="'+path+'" stroke="#56dfcd" stroke-width="3" fill="none"/>'
  if(bottom<0&&top>0)s+='<path d="M46 '+Y(0)+'H'+X(hi)+'" stroke="#b75f41" stroke-dasharray="5 5"/>'
- $('chart').innerHTML=s+'<path d="M'+X(a[k])+' 10V'+Y(bottom)+'" stroke="#67998a" stroke-dasharray="4 4"/><circle cx="'+X(a[k])+'" cy="'+Y(v)+'" r="6" fill="#127358" stroke="white" stroke-width="2"/></svg>'
+ $('chart').innerHTML=s+'<path d="M'+X(a[k])+' 10V'+Y(bottom)+'" stroke="#67998a" stroke-dasharray="4 4"/><circle cx="'+X(a[k])+'" cy="'+Y(v)+'" r="6" fill="#56dfcd" stroke="white" stroke-width="2"/></svg>'
  document.querySelector('.legend span').textContent='● '+num(a[k],2)+' '+unit
  $('threshold').textContent='Break-even price: '+money(r.unit)+(r.unit?'/t':'')
 }
@@ -37,7 +37,7 @@ function render(){
  $('tag').textContent=fields.every(([k])=>a[k]===initial[k])?'Sample data':'Custom inputs'
  $('baseNote').textContent='Baseline: '+money(b.profit)+' per day'
  $('metrics').innerHTML=[['Saleable output',num(r.sale,2)+' t',num(r.gross-r.sale,2)+' t rejected'],['Profit per tonne',money(r.margin),'Per saleable tonne'],['Electricity',num(r.energy/1000,1)+' MWh',money(r.costs[1])+' per day']].map(([k,x,l])=>'<div class="panel"><p>'+k+'</p><b>'+x+'</b><span>'+l+'</span></div>').join('')
- chart(r)
+ chart(r);window.stress?.()
  $('choices').replaceChildren()
  for(let o of options(a)){let e=document.createElement('button');e.innerHTML='<span>'+o.label.replace(/[0-9.]+/,num(o.amount,2))+'</span><b>'+(o.gain>0?'+':'')+money(o.gain)+' ↗</b>';e.onclick=()=>{a=o.x;sync();notify('Scenario applied')};$('choices').append(e)}
  if(!$('choices').children.length)$('choices').textContent='All four inputs are at their minimum.'
@@ -52,7 +52,7 @@ $('cancel').onclick=()=>document.querySelector('dialog').close()
 $('form').onsubmit=e=>{e.preventDefault();if(!$('name').value.trim())return;cases.push({name:$('name').value.trim(),a:{...a}});document.querySelector('dialog').close();if(persist())notify('Saved in this browser')}
 function list(){
  $('cases').textContent=cases.length?'':'No cases yet. Save a scenario from the simulator.'
- cases.forEach((c,i)=>{let el=document.createElement('div');el.className='case panel';el.innerHTML='<strong></strong><span></span><button>Load</button><button>Delete</button>';el.children[0].textContent=c.name;el.children[1].textContent=money(calc(c.a).profit)+' per day';el.children[2].onclick=()=>{a={...c.a};tab(0);sync()};el.children[3].onclick=()=>{if(confirm('Delete this saved case?')){cases.splice(i,1);persist();list()}};$('cases').append(el)})
+ cases.forEach((c,i)=>{let el=document.createElement('div');el.className='case panel';el.innerHTML='<strong></strong><span></span><button>Load</button><button>Delete</button>';el.children[0].textContent=c.name;el.children[1].textContent=money(calc(c.a).profit)+' per day';el.children[2].onclick=()=>{a={...c.a};tab(0);sync()};el.children[3].onclick=()=>{if(confirm('Delete this saved case?')){cases.splice(i,1);persist();list();window.compareCases()}};$('cases').append(el)})
 }
 $('export').onclick=()=>{
  const rows=[['Case',...fields.map(([,l,u])=>l+' ('+u+')'),'Saleable t','Revenue INR','Cost INR','Profit INR','Profit per tonne INR'],...[{name:'Baseline',a:base},{name:'Current',a},...cases].map(c=>{let r=calc(c.a);return [c.name.replace(/^[=+@-]/,"'$&"),...fields.map(([k])=>c.a[k]),r.sale,r.revenue,r.cost,r.profit,r.margin]})]

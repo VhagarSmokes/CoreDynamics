@@ -1,0 +1,100 @@
+:root{color-scheme:dark;--bg:#090e14;--card:#111922;--edge:#26333f;--text:#edf3fa;--dim:#a2b2c2;--mint:#56dfcd;--hot:#ffae60}
+body{background:radial-gradient(ellipse at 50% 0%,#152030,transparent 52%),var(--bg);color:var(--text);min-height:100vh}
+header{background:#090e14ed;border-bottom:1px solid var(--edge)}
+nav button{color:var(--dim);background:none;border-color:transparent}
+nav button.active{color:var(--hot);border-bottom-color:var(--hot)}
+button,select,.panel,dialog,#kpis .panel,input[type=number],#name,.machine{color:var(--text);background:var(--card);border-color:var(--edge)}
+button,select{background:#1a2531;border-color:#344353;transition:background .18s,color .18s}
+button:hover,#mill .inspect button:hover{background:#304359;color:white}
+button.dark,#mill .inspect button.dark,.machine .chosen{background:var(--hot);border-color:var(--hot);color:#15100c}
+button.dark:hover{background:#ffca8e;color:#17110c}
+header #export{background:transparent}
+p,footer,.legend,#mill .legend,#kpis .panel,#metrics span,.field .line,#mill small,small{color:var(--dim)}
+#mill .heading small,#mass,.legend span:first-child,#diff,#impact{color:var(--mint)}
+#mill .heading h1{font-size:clamp(32px,3vw,46px);letter-spacing:-.055em}
+#kpis b,#scores b{color:var(--text)}
+#tag{background:#163736;color:#7cf5df}
+details,footer,.cost,#choices button{border-color:var(--edge)}
+#choices button{background:transparent}
+#choices button:hover{color:var(--hot)}
+#dims input,input[type=range]{accent-color:var(--hot)}
+#chart text,#plot text,#drawing text{fill:#bdcbd9}
+#drawing g[stroke]{stroke:var(--mint)}
+#chart path[stroke="#e1e8e3"],#plot path[stroke="#dce4de"]{stroke:#273747}
+#plot rect{fill:#352820}
+#scores p{border-color:var(--edge)}
+.hero{background:linear-gradient(115deg,#132e36,#0a171c)}
+#mill .inspect{background:linear-gradient(125deg,#17212d,#111922);border-color:var(--edge)}
+#mill .assembly{border:1px solid #334251;box-shadow:0 20px 55px #0003}
+.assembly .machine,#design .machine{background:radial-gradient(#91cfff19 1px,transparent 1.3px),radial-gradient(ellipse at 50% 50%,#263a50,#0b131d 80%);background-size:18px 18px,100% 100%}
+#scene{filter:drop-shadow(0 20px 11px #0009);height:clamp(300px,27vw,410px)}
+#trial{background:#0b121a;border:1px solid var(--edge)}
+#mill .assembly small,.machine small{color:var(--hot)}
+.machine .line,.history{flex-wrap:wrap}
+.machine button{font-size:12px}
+#stages{gap:8px}
+#stages button{padding:10px 16px}
+#stages button:not(.chosen){background:#0f1923}
+#stages button:hover{color:var(--hot);border-color:var(--hot)}
+#stages .chosen:hover{color:#10151b}
+#trialRange{accent-color:var(--hot)}
+#mill .inspect p{color:#b8c7d5}
+.viewtools{gap:6px;flex-wrap:wrap}
+#mill .viewtools button{padding:8px 10px}
+.micro{font:11px monospace;letter-spacing:.05em;color:#99aec3;text-align:center;margin:12px 0}
+#mill .history{margin-top:36px}
+#flow{margin:20px 0;padding:20px 24px}
+#flow .line,.risk .line{flex-wrap:wrap}
+#pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+#pipeline button{text-align:left;background:#0b121a;border-color:#24323f;overflow:hidden;min-width:0}
+#pipeline b{font-size:22px;display:block;margin-top:8px}
+#pipeline span{color:var(--dim);font-weight:400}
+#pipeline button:hover{border-color:var(--mint)}
+#pipeline svg{display:block;width:100%;height:36px}
+#pipeline path{stroke-dasharray:8 8;animation:stream 2s linear infinite}
+.paused #pipeline path{animation-play-state:paused}
+@keyframes stream{to{stroke-dashoffset:-64}}
+@media(prefers-reduced-motion:reduce){#pipeline path{animation:none}}
+.risk{margin-top:16px}
+#distribution{height:106px;display:flex;align-items:end;gap:3px;margin:15px 0}
+#distribution i{flex:1;background:linear-gradient(var(--mint),#1a5858);border-radius:3px 3px 0 0}
+#distribution i.loss{background:#f88e62}
+#range{font-weight:600;line-height:1.65}
+#pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#pair select{width:100%;min-width:0}
+#comparison .line{padding:13px 0;border-bottom:1px solid var(--edge);display:grid;grid-template-columns:1fr 1fr 1fr}
+#comparison .line>*:not(:first-child){text-align:right}
+#comparison .line span{color:var(--dim)}
+#comparison .line b:last-child{color:var(--mint)}
+#toast:not(:empty){border:1px solid var(--mint)}
+@media(max-width:760px){
+#scene{height:clamp(182px,48vw,340px)}
+#pipeline{grid-template-columns:1fr 1fr;gap:8px}
+#pipeline b{font-size:17px}
+#flow{padding:14px}
+#mill #pipeline button{padding:10px}
+#stages{gap:4px}
+#mill #stages button{padding:9px 5px}
+#mill .viewtools{gap:4px}
+#mill .viewtools button{padding:7px 6px}
+#comparison{font-size:12px}
+.micro{font-size:10px}
+#mill .heading{gap:12px}
+}
+#assistant{width:min(540px,94vw);max-height:90dvh}
+#assistant label{margin:12px 0}
+#assistant textarea{width:100%;min-height:95px;resize:vertical;padding:14px;border:1px solid #344555;background:#09131c;color:white;border-radius:10px;font:inherit}
+#assistant button:disabled{cursor:not-allowed;opacity:.48}
+#prompts{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+#prompts button{font-weight:400;font-size:12px}
+#answer{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;margin-top:12px}
+#askAI{margin-top:16px}
+#copilot{color:var(--mint);background:#152d30;border-color:#29504d}
+#anomalies details{margin:0;padding:14px 0}
+#anomalies b{float:right;color:var(--hot)}
+.ml{margin:18px 0 28px}
+.ml h2{margin:8px 0}
+#flagSummary{margin:0 0 12px}
+#beamText{color:var(--mint);font-size:15px}
+@media(max-width:1040px){header button{padding:9px 7px}header .actions{gap:4px}nav button{padding:10px 5px}}
+@media(max-width:420px){header button{font-size:11px}.brand{font-size:17px}nav button{font-size:11px;padding:9px 2px}#settings{gap:3px}}

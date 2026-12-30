@@ -4,7 +4,7 @@
 
 A paper mill can increase output and still lose money. CoreDynamics compares the economics of recovering machine time, reducing rejects and cutting energy consumption over one production day.
 
-![Interactive paper line and output forecast](docs/dashboard.png)
+![Paper line assembly and simulated mass balance](docs/dashboard.png)
 
 ## Explore the line
 
@@ -30,9 +30,35 @@ Try that change in **Improvement options**. Enter the proposed daily implementat
 
 Gross production is scheduled running time multiplied by throughput. Fibre, steam and electricity costs apply to gross tonnes. Only saleable tonnes earn revenue. The model subtracts fixed and added daily costs even during a shutdown. It assumes no reject recovery, no idle load and no inventory carryover. Prices and rates are illustrative. This is a deterministic simulation, not a plant forecast.
 
-## Local use
+## Run locally
 
-Open index.html directly or run `python -m http.server 8080` from this folder. Saved cases stay in local browser storage. Run `node test.js` to check the economics, shutdown behaviour and sensitivity ranking. Deploy as a static site with no build step.
+Use Node.js 22 or 24. No install step is required. On Windows, extract the ZIP and double-click `start.cmd`. On macOS or Linux, run the following from the project root on first setup.
+
+```sh
+cp -n .env.example .env
+node --env-file=.env server.mjs
+```
+
+Open [127.0.0.1:8080](http://127.0.0.1:8080). Press Ctrl+C to stop. The local server exposes only the app assets and the copilot route. Do not serve this directory with a generic static server if you keep credentials here.
+
+## Gemini copilot
+
+Set `GEMINI_API_KEY` in your local `.env` and restart. The optional `GEMINI_MODEL` overrides the default Flash model. For the hosted project, set the variable in Vercel under Settings → Environment Variables → Production and redeploy. Never commit the key. Local settings stay on your computer.
+
+Only Send calls Gemini. Each request includes the question, simulator settings, economics, improvement estimates and roller summary. Production history summaries are opt-in. The assistant does not receive the raw file, saved names or previous questions. Answers do not operate the simulator. Review AI estimates independently.
+
+The public endpoint is open to visitors once configured. The in-memory limiter allows six requests per minute per IP per running instance. It resets across restarts and cannot enforce a global budget. Set provider quotas before enabling public use. To deploy from source, import the repository root as a Vercel project with no framework or build command. Keep the api folder in the deployment.
+
+## What to try next
+
+- Isolate the press and switch between side, top and end views. The orange stage is selected. Explode restores the full line and separates its four sections.
+- Save two simulator cases. Compare costs and output under Saved cases. The profit histogram uses 10,000 reproducible trials with uniform price, reject and downtime variations. It describes assumed input ranges.
+- Open Roller CAD and reduce journal diameter. A 48-element beam solver recomputes static deflection under self-weight and a uniform face load. Export node results and the custom STL in millimetres. The mesh uses 96 segments per ring. The STEP file always contains the reference dimensions.
+- Review the highest isolation scores. The 64-tree isolation forest evaluates the full series retrospectively using output, daily change and weekly change. It can flag an unusual day but cannot establish the cause. The separate chart markers use two standard deviations.
+
+## Verification
+
+Run `node test.js` and `node api-test.mjs`. Checks include shutdown behaviour, CSV validation, forecast benchmarks, a synthetic spike, fixed-seed stress trials, beam symmetry and the classical simply supported uniform beam solution. Gemini tests use a mocked provider. No API key is required.
 
 ## Photography
 

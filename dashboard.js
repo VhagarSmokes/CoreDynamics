@@ -6,6 +6,7 @@ function download(name,data){
 const csvOf=rows=>[schema,...rows.map(r=>r.join(','))].join('\n')
 function dashboard(series,sample){
  const {scores,best,future,flags}=forecast(series)
+ window.learn(series,sample,scores,future)
  const recent=series.slice(-35),y=recent.concat(future).map(r=>r[1])
  $('source').textContent=(sample?'Synthetic sample':'Local CSV')+' · '+series.length+' days · '+series[0][0]+' — '+series.at(-1)[0]+' · Independent of simulation'
  const last=mean(y.slice(28,35)),prev=mean(y.slice(21,28))
@@ -18,8 +19,8 @@ function dashboard(series,sample){
  const path=(i,j)=>y.slice(i,j).map((_,k)=>xy(i+k).join(',')).join(' ')
  $('plot').innerHTML='<svg viewBox="0 0 690 230" role="img" aria-label="Saleable tonnes and seven day forecast"><rect x="561" width="110" height="198" fill="#fff4e2"/>'+
  [0,.5,1].map(f=>'<path d="M85 '+(185-f*155)+'h575" stroke="#dce4de"/><text x="0" y="'+(190-f*155)+'">'+num(low+f*(high-low))+'</text>').join('')+
- '<polyline points="'+path(0,35)+'" fill="none" stroke="#18755c" stroke-width="4"/><polyline points="'+path(34,42)+'" fill="none" stroke="#bd6215" stroke-width="4" stroke-dasharray="7 4"/>'+
- recent.concat(future).map(([date,v],i)=>{let [x,t]=xy(i);return '<circle cx="'+x+'" cy="'+t+'" r="'+(i<35&&flags.at(i-35)?6:3)+'" fill="'+(i>=35||flags.at(i-35)?'#bd6215':'#18755c')+'"><title>'+date+' · '+v+' t</title></circle>'+([0,14,28,41].includes(i)?'<text x="'+(x-24)+'" y="220">'+date.slice(5)+'</text>':'')}).join('')+'</svg>'
+ '<polyline points="'+path(0,35)+'" fill="none" stroke="#56dfcd" stroke-width="4"/><polyline points="'+path(34,42)+'" fill="none" stroke="#ffb469" stroke-width="4" stroke-dasharray="7 4"/>'+
+ recent.concat(future).map(([date,v],i)=>{let [x,t]=xy(i);return '<circle cx="'+x+'" cy="'+t+'" r="'+(i<35&&flags.at(i-35)?6:3)+'" fill="'+(i>=35||flags.at(i-35)?'#ffb469':'#56dfcd')+'"><title>'+date+' · '+v+' t</title></circle>'+([0,14,28,41].includes(i)?'<text x="'+(x-24)+'" y="220">'+date.slice(5)+'</text>':'')}).join('')+'</svg>'
  $('outlier').textContent=flags.slice(-35).filter(Boolean).length+' unusual days shown'
  $('forecastCSV').onclick=()=>download('forecast.csv',csvOf(future))
 }

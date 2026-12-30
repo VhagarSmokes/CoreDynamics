@@ -89,7 +89,7 @@ function updateRoll(){
  $('mass').textContent=num(mass,1)+' kg   ·   '+num(l+2*e)+' mm overall'
  const s=480/(l+2*e),x=e*s,y=d*s/2,r=j*s/2
  $('drawing').innerHTML='<svg viewBox="-85 '+(-y-50)+' 650 '+(2*y+100)+'"><defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" stroke="#85b0a2"/></pattern></defs><g stroke="#164a43" fill="url(#hatch)"><path d="M0 '+(-r)+'H'+x+'V'+(-y)+'h'+l*s+'V'+(-r)+'H480V'+r+'H'+(480-x)+'V'+y+'H'+x+'V'+r+'H0Z"/><path stroke-dasharray="12 4 2 4" d="M-12 0H492"/></g><g font-size="20" text-anchor="middle"><text x="240" y="'+(-y-15)+'">Face '+l+' · Ø'+d+'</text><text x="-45" y="6">Ø'+j+'</text><text x="240" y="'+(y+30)+'">'+e+' + '+l+' + '+e+' = '+(l+2*e)+'</text></g></svg>'
- roller.draw()
+ roller.draw();window.updateBeam?.()
 }
 dimensions.forEach(([label,min,max,v],i)=>{
  $('dims').insertAdjacentHTML('beforeend','<label>'+label+' · <b id="val'+i+'"></b><input id="dim'+i+'" type="range" min="'+min+'" max="'+max+'" step="10" value="'+v+'"></label>')

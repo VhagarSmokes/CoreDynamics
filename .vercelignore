@@ -3,3 +3,8 @@ docs
 test.js
 README.md
 design.py
+
+.env*
+server.mjs
+start.cmd
+api-test.mjs

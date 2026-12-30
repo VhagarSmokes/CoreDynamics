@@ -1,7 +1,7 @@
 // Orthographic, depth-buffered model. X runs along the web, Y is up, Z spans the roll.
 function paperLine(){
  const c=$('scene'),ctx=c.getContext('2d')
- let yaw=-.47,tilt=.38,zoom=1,spread=0,drag,ids,frame
+ let isolated=false,view=0,yaw=-.47,tilt=.38,zoom=1,spread=0,drag,ids,frame
  const steel=0xb3c4d1,dark=0x354757,white=0xfff7df,base=0x496277,orange=0xff962f
  function draw(){
   if(!c.clientWidth)return
@@ -11,10 +11,10 @@ function paperLine(){
   const depth=new Float32Array(w*h).fill(-Infinity)
   ids=new Int8Array(w*h).fill(-1)
   const cy=Math.cos(yaw),sy=Math.sin(yaw),ct=Math.cos(tilt),st=Math.sin(tilt)
-  const scale=zoom*Math.min(w/(14+spread*3),h/(3.35+st*(4+Math.abs(sy)*10)))
+  const scale=zoom*Math.min(w/(isolated?6.8:13.4+spread*3),h/(3.35+st*(4+Math.abs(sy)*(isolated?4:10))))
   let stage=0
   function project([x,y,z]){
-   x+=(stage-1.5)*spread
+   x+=isolated?-[ -4.325,-1.715,1.44,4.83 ][selected]:(stage-1.5)*spread
    const v=x*sy+z*cy
    return [w/2+(x*cy-z*sy)*scale,h/2-(y*ct-v*st)*scale,v*ct+y*st]
   }
@@ -56,8 +56,17 @@ function paperLine(){
   }
   const modules=[[-6,-2.65],[-2.65,-.78],[-.78,3.66],[3.66,6]]
   modules.forEach(([lo,hi],i)=>{
+   if(isolated&&i!==selected)return
    stage=i
    const mid=(lo+hi)/2,len=hi-lo,paint=stage===selected?orange:0x258c91
+   // Base channels, access platform and service handrail
+   box(mid,-1.53,0,len-.04,.06,4.28,dark)
+   for(const sign of [-1,1]){
+    box(mid,-1.25,sign*1.99,len-.04,.09,.52,0x617784)
+    for(let j=0;j<len-.12;j+=.16)box(lo+.08+j,-1.19,sign*1.99,.045,.03,.49,steel)
+    for(const height of [-.7,-.42])box(mid,height,-2.18,len-.02,.045,.045,orange)
+    for(let j=0;j<=4;j++)box(lo+.07+j*(len-.14)/4,-.82,-2.18,.04,.82,.04,orange)
+   }
    box(mid,-1.32,0,len-.03,.2,3.86,base)
    for(const side of [-1,1]){
     box(mid,-1.12,side*1.48,len-.06,.23,.34,dark)
@@ -73,9 +82,16 @@ function paperLine(){
      box(x,y,sign*1.49,.36,.34,.26,paint)
      cylinder(x,y,sign*1.65,.137,.14,dark)
      cylinder(x,y,sign*1.74,.087,.06,steel)
+     cylinder(x,y,sign*1.78,.046,.03,0x223447)
+     if(r>.3)for(let n=0;n<6;n++){
+      const angle=Math.PI*n/3
+      cylinder(x+.114*Math.cos(angle),y+.114*Math.sin(angle),sign*1.728,.016,.025,steel)
+     }
     }
    }
    if(i===0){
+    for(let j=0;j<10;j++)box(-5.78,.64,-1.2+j*.265,.23,.1,.14,dark)
+    for(const z of [-1.16,1.16])box(-4.1,.22,z,2.8,.065,.055,steel)
     for(let j=0;j<6;j++)drum(-5.35+j*.48,-.13,.21)
     box(-5.74,.14,0,.45,.76,2.8,paint)
     box(-5.74,.56,0,.48,.09,2.87,steel)
@@ -83,6 +99,10 @@ function paperLine(){
     for(const s of [-1,1])box(mid,-.44,s*1.5,len,.17,.16,paint)
    }
    if(i===1){
+    for(const x of [-2.16,-1.26])for(const z of [-1.49,1.49]){
+     box(x,1.18,z,.16,.39,.16,steel)
+     box(x,1.33,z,.32,.12,.32,paint)
+    }
     for(const x of [-2.16,-1.26])for(const y of [-.28,.56])drum(x,y,.41,y>0?dark:steel)
     for(const s of [-1,1]){
      box(mid,.99,s*1.49,1.7,.16,.23,paint)
@@ -90,6 +110,15 @@ function paperLine(){
     }
    }
    if(i===2){
+    // Open-sided steam hood, inspection ribs and return header
+    box(mid,1.4,-.93,4.3,.15,1.16,base)
+    for(let j=0;j<8;j++){
+     const x=lo+.19+j*.57
+     box(x,1.51,-.94,.09,.08,1.15,steel)
+     box(x,1.32,1.43,.11,.2,.28,dark)
+    }
+    for(const z of [-.57,-1.24])box(mid,1.56,z,4.1,.09,.11,0xd68951)
+    for(let j=0;j<4;j++)box(lo+.55+j*1.12,.98,-1.23,.11,1.2,.11,0xd68951)
     for(let j=0;j<7;j++)drum(-.24+.56*j,j%2?.66:-.38,.51)
     for(const s of [-1,1]){
      box(mid,1.36,s*1.43,4.3,.12,.2,paint)
@@ -99,6 +128,11 @@ function paperLine(){
     }
    }
    if(i===3){
+    for(const sign of [-1,1]){
+     box(4.93,-.49,sign*1.52,.55,.98,.27,base)
+     box(4.93,-.02,sign*1.52,1.78,.13,.29,paint)
+     box(4.93,-.12,sign*1.52,1.81,.06,.34,steel)
+    }
     drum(4.9,.14,.96,white)
     drum(3.94,-.56,.21)
     for(const s of [-1,1])for(let j=0;j<5;j++)cylinder(4.9,.14,s*(1.32+.009*j),.91-j*.109,.01,j%2?white:0xe7dec4)
@@ -125,8 +159,20 @@ function paperLine(){
  }
  c.onpointercancel=()=>{drag=null;queue()}
  c.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();yaw+=e.key==='ArrowLeft'?-.2:e.key==='ArrowRight'?.2:0;tilt=Math.min(1.25,Math.max(.02,tilt+(e.key==='ArrowUp'?.1:e.key==='ArrowDown'?-.1:0)));queue()}}
- $('split').onclick=()=>{spread=spread?0:1;$('split').textContent=spread?'Assemble':'Explode';draw()}
+ function isolate(on){
+  isolated=on;zoom=1;$('zoom').textContent='Zoom +'
+  $('focus').textContent=on?'Full line':'Isolate'
+  spread=0;$('split').textContent='Explode'
+ }
+ $('focus').onclick=()=>{isolate(!isolated);draw()}
+ function camera(n){
+  view=n
+  ;[yaw,tilt]=[[-.47,.38],[0,0],[0,Math.PI/2],[-1.57,.16]][n]
+  $('camera').textContent=['Side view','Top view','End view','Orbit view'][n]
+ }
+ $('camera').onclick=()=>{camera((view+1)%4);draw()}
+ $('split').onclick=()=>{if(isolated)isolate(false);spread=spread?0:1;$('split').textContent=spread?'Assemble':'Explode';draw()}
  $('zoom').onclick=()=>{zoom=zoom===1?1.35:1;$('zoom').textContent=zoom===1?'Zoom +':'Zoom −';draw()}
  window.addEventListener('resize',queue)
- return {draw,reset(){yaw=-.47;tilt=.38;zoom=1;spread=0;$('split').textContent='Explode';$('zoom').textContent='Zoom +';draw()}}
+ return {draw,reset(){isolate(false);camera(0);yaw=-.47;tilt=.38;zoom=1;spread=0;$('split').textContent='Explode';$('zoom').textContent='Zoom +';draw()}}
 }
