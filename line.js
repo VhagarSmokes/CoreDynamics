@@ -5,7 +5,7 @@ function paperLine(){
  const steel=0xb3c4d1,dark=0x354757,white=0xfff7df,base=0x496277,orange=0xff962f
  function draw(){
   if(!c.clientWidth)return
-  const ratio=drag?1:Math.min(2,1900/c.clientWidth)
+  const ratio=drag||moving?1:Math.min(2,1900/c.clientWidth)
   const w=c.width=Math.round(c.clientWidth*ratio),h=c.height=Math.round(c.clientHeight*ratio)
   const pixels=ctx.createImageData(w,h),rgba=new Uint32Array(pixels.data.buffer)
   const depth=new Float32Array(w*h).fill(-Infinity)
@@ -148,7 +148,7 @@ function paperLine(){
   ctx.putImageData(pixels,0,0)
  }
  function queue(){cancelAnimationFrame(frame);frame=requestAnimationFrame(draw)}
- c.onpointerdown=e=>{drag=[e.clientX,e.clientY,yaw,tilt];c.setPointerCapture(e.pointerId)}
+ c.onpointerdown=e=>{finish();drag=[e.clientX,e.clientY,yaw,tilt];c.setPointerCapture(e.pointerId)}
  c.onpointermove=e=>{if(drag){yaw=drag[2]+(e.clientX-drag[0])*.009;tilt=Math.min(1.25,Math.max(.02,drag[3]+(e.clientY-drag[1])*.008));queue()}}
  c.onpointerup=e=>{
   if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<6){
@@ -158,21 +158,49 @@ function paperLine(){
   drag=null;queue()
  }
  c.onpointercancel=()=>{drag=null;queue()}
- c.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();yaw+=e.key==='ArrowLeft'?-.2:e.key==='ArrowRight'?.2:0;tilt=Math.min(1.25,Math.max(.02,tilt+(e.key==='ArrowUp'?.1:e.key==='ArrowDown'?-.1:0)));queue()}}
+ c.onkeydown=e=>{if(e.key.startsWith('Arrow')){finish();e.preventDefault();yaw+=e.key==='ArrowLeft'?-.2:e.key==='ArrowRight'?.2:0;tilt=Math.min(1.25,Math.max(.02,tilt+(e.key==='ArrowUp'?.1:e.key==='ArrowDown'?-.1:0)));queue()}}
  function isolate(on){
   isolated=on;zoom=1;$('zoom').textContent='Zoom +'
   $('focus').textContent=on?'Full line':'Isolate'
   spread=0;$('split').textContent='Explode'
  }
- $('focus').onclick=()=>{isolate(!isolated);draw()}
+ $('focus').onclick=()=>{finish();isolate(!isolated);draw()}
  function camera(n){
   view=n
   ;[yaw,tilt]=[[-.47,.38],[0,0],[0,Math.PI/2],[-1.57,.16]][n]
   $('camera').textContent=['Side view','Top view','End view','Orbit view'][n]
  }
- $('camera').onclick=()=>{camera((view+1)%4);draw()}
- $('split').onclick=()=>{if(isolated)isolate(false);spread=spread?0:1;$('split').textContent=spread?'Assemble':'Explode';draw()}
- $('zoom').onclick=()=>{zoom=zoom===1?1.35:1;$('zoom').textContent=zoom===1?'Zoom +':'Zoom −';draw()}
+ let moving=0,goal
+ function finish(){
+  if(!moving)return
+  cancelAnimationFrame(moving)
+  moving=0
+  ;[yaw,tilt,spread,zoom]=goal
+ }
+ function transition(change){
+  finish()
+  const start=[yaw,tilt,spread,zoom]
+  change()
+  yaw=start[0]+Math.atan2(Math.sin(yaw-start[0]),Math.cos(yaw-start[0]))
+  goal=[yaw,tilt,spread,zoom]
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||$('flow').classList.contains('paused'))return draw()
+  const time=performance.now()
+  function step(now){
+   const t=Math.min(1,Math.max(0,(now-time)/540)),ease=t*t*(3-2*t)
+   ;[yaw,tilt,spread,zoom]=start.map((v,i)=>v+(goal[i]-v)*ease)
+   moving=t<1?requestAnimationFrame(step):0
+   draw()
+  }
+  moving=requestAnimationFrame(step)
+ }
+ $('camera').onclick=()=>transition(()=>camera((view+1)%4))
+ $('split').onclick=()=>transition(()=>{
+  if(isolated)isolate(false)
+  spread=spread?0:1;$('split').textContent=spread?'Assemble':'Explode'
+ })
+ $('zoom').onclick=()=>transition(()=>{
+  zoom=zoom===1?1.35:1;$('zoom').textContent=zoom===1?'Zoom +':'Zoom −'
+ })
  window.addEventListener('resize',queue)
- return {draw,reset(){isolate(false);camera(0);yaw=-.47;tilt=.38;zoom=1;spread=0;$('split').textContent='Explode';$('zoom').textContent='Zoom +';draw()}}
+ return {draw,reset(){transition(()=>{isolate(false);camera(0)})}}
 }

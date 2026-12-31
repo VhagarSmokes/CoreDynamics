@@ -4,3 +4,9 @@
 .vercel/
 node_modules/
 __pycache__/
+
+*.so
+*.dll
+*.obj
+*.exp
+*.lib

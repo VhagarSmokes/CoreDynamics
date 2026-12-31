@@ -6,6 +6,12 @@ A paper mill can increase output and still lose money. CoreDynamics compares the
 
 ![Paper line assembly and simulated mass balance](docs/dashboard.png)
 
+## Workspace controls
+
+Press **Ctrl K** or **⌘ K** for actions. Keys **1–5** switch views. On a phone use the top-left menu. Choose light or dark mode with the toolbar icon. The production plot supports pointer inspection and left/right keys when focused.
+
+Orbit the assembly by dragging. Switch the backdrop between water, snow and still, or pause motion. The backdrop is decorative. The animated stage sketches illustrate the paper path and do not measure web speed.
+
 ## Explore the line
 
 Drag the machine to rotate, use Explode to separate the assemblies or select a roll to preview a change in daily profit. The trial slider compares one input against your current simulator case. Apply transfers that input to the simulator. The model illustrates roll arrangement, not an instrumented plant. In **Roller CAD**, vary the face and journal dimensions to see the axial section and solid steel mass update together.
@@ -32,14 +38,18 @@ Gross production is scheduled running time multiplied by throughput. Fibre, stea
 
 ## Run locally
 
-Use Node.js 22 or 24. No install step is required. On Windows, extract the ZIP and double-click `start.cmd`. On macOS or Linux, run the following from the project root on first setup.
+Use Python 3.10 or newer. The server uses only the standard library. On Windows, extract the ZIP and double-click `start.cmd`. On macOS or Linux, run the following from the project root on first setup.
 
 ```sh
 cp -n .env.example .env
-node --env-file=.env server.mjs
+python3 server.py
 ```
 
-Open [127.0.0.1:8080](http://127.0.0.1:8080). Press Ctrl+C to stop. The local server exposes only the app assets and the copilot route. Do not serve this directory with a generic static server if you keep credentials here.
+Open [127.0.0.1:8080](http://127.0.0.1:8080). Press Ctrl+C to stop. The local server serves allowlisted app assets, the beam check and the copilot route. Do not serve this directory with a generic static server if you keep credentials here.
+
+### Independent beam check
+
+The browser computes finite-element results locally. The Python backend checks midspan deflection independently by virtual work. Only the four dimensions and load go to this endpoint. An optional C++17 kernel implements the same check. Build before starting Python on Linux with `g++ -O2 -shared -fPIC roller.cpp -o roller.so` or from the Visual Studio developer prompt on Windows with `cl /LD /O2 roller.cpp /Fe:roller.dll`. Leave the binary out for the standard Python path. The browser still uses JavaScript for rendering, offline calculations and local machine learning.
 
 ## Gemini copilot
 
@@ -58,7 +68,7 @@ The public endpoint is open to visitors once configured. The in-memory limiter a
 
 ## Verification
 
-Run `node test.js` and `node api-test.mjs`. Checks include shutdown behaviour, CSV validation, forecast benchmarks, a synthetic spike, fixed-seed stress trials, beam symmetry and the classical simply supported uniform beam solution. Gemini tests use a mocked provider. No API key is required.
+Run `node test.js` and `python test_server.py`. Checks include shutdown behaviour, CSV validation, forecast benchmarks, a synthetic spike, fixed-seed stress trials, beam symmetry and the classical simply supported uniform beam solution. Gemini tests use a mocked provider. No API key is required.
 
 ## Photography
 
