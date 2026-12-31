@@ -12,3 +12,8 @@ roller.cpp
 test_server.py
 *.so
 *.dll
+
+local_tools.py
+train.py
+.cache
+Dockerfile

@@ -10,7 +10,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --check app.js && node --check line.js && node --check studio.js && node --check dashboard.js && node test.js && node --check workspace.js
+      - run: node --check app.js && node --check line.js && node --check studio.js && node --check dashboard.js && node test.js && node --check workspace.js && node --check labs.js && node --check extras.js && node --check bench.js
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

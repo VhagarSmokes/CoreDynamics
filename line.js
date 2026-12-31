@@ -1,11 +1,12 @@
 // Orthographic, depth-buffered model. X runs along the web, Y is up, Z spans the roll.
 function paperLine(){
  const c=$('scene'),ctx=c.getContext('2d')
+ let phase=0,running=false,cutaway=false,lastTick=0
  let isolated=false,view=0,yaw=-.47,tilt=.38,zoom=1,spread=0,drag,ids,frame
  const steel=0xb3c4d1,dark=0x354757,white=0xfff7df,base=0x496277,orange=0xff962f
  function draw(){
   if(!c.clientWidth)return
-  const ratio=drag||moving?1:Math.min(2,1900/c.clientWidth)
+  const ratio=drag||moving||running?1:Math.min(2,1900/c.clientWidth)
   const w=c.width=Math.round(c.clientWidth*ratio),h=c.height=Math.round(c.clientHeight*ratio)
   const pixels=ctx.createImageData(w,h),rgba=new Uint32Array(pixels.data.buffer)
   const depth=new Float32Array(w*h).fill(-Infinity)
@@ -49,7 +50,7 @@ function paperLine(){
    let a=ring(0,-1),b=ring(0,1)
    for(let i=1;i<=n;i++){
     const t=i*Math.PI*2/n,d=ring(t,-1),e=ring(t,1),light=Math.sin(t-.05)
-    quad(a,b,e,d,color,.68+.35*light+.38*Math.pow(Math.max(0,Math.sin(t+.65)),18))
+    quad(a,b,e,d,color,.64+.4*light+.55*Math.pow(Math.max(0,Math.sin(t+.65)),18))
     triangle(center,side>0?b:a,side>0?e:d,shade(color,.91))
     a=d;b=e
    }
@@ -62,6 +63,7 @@ function paperLine(){
    // Base channels, access platform and service handrail
    box(mid,-1.53,0,len-.04,.06,4.28,dark)
    for(const sign of [-1,1]){
+     if(cutaway&&sign===1)continue
     box(mid,-1.25,sign*1.99,len-.04,.09,.52,0x617784)
     for(let j=0;j<len-.12;j+=.16)box(lo+.08+j,-1.19,sign*1.99,.045,.03,.49,steel)
     for(const height of [-.7,-.42])box(mid,height,-2.18,len-.02,.045,.045,orange)
@@ -76,6 +78,7 @@ function paperLine(){
    function drum(x,y,r,body=steel){
     cylinder(x,y,0,r,2.52,body)
     for(const sign of [-1,1]){
+     if(cutaway&&sign===1)continue
      cylinder(x,y,sign*1.28,r*.96,.06,body===white?white:base)
      cylinder(x,y,sign*1.34,r*.36,.24,dark)
      box(x,(y-1)/2,sign*1.49,.19,y+1,.2,base)
@@ -84,7 +87,7 @@ function paperLine(){
      cylinder(x,y,sign*1.74,.087,.06,steel)
      cylinder(x,y,sign*1.78,.046,.03,0x223447)
      if(r>.3)for(let n=0;n<6;n++){
-      const angle=Math.PI*n/3
+      const angle=Math.PI*n/3+phase*(y>.14?1:-1)/r
       cylinder(x+.114*Math.cos(angle),y+.114*Math.sin(angle),sign*1.728,.016,.025,steel)
      }
     }
@@ -129,6 +132,7 @@ function paperLine(){
    }
    if(i===3){
     for(const sign of [-1,1]){
+     if(cutaway&&sign===1)continue
      box(4.93,-.49,sign*1.52,.55,.98,.27,base)
      box(4.93,-.02,sign*1.52,1.78,.13,.29,paint)
      box(4.93,-.12,sign*1.52,1.81,.06,.34,steel)
@@ -138,12 +142,18 @@ function paperLine(){
     for(const s of [-1,1])for(let j=0;j<5;j++)cylinder(4.9,.14,s*(1.32+.009*j),.91-j*.109,.01,j%2?white:0xe7dec4)
    }
    if(i<3)box(mid,.14,0,len,.018,2.34,white)
+   if(i<3)for(let k=0;k<6;k++)box(lo+(phase+k*len/6)%len,.155,0,.025,.01,2.3,0x87baba)
+   if(cutaway)return
    const x=hi-.45
    box(x,-.94,1.96,.53,.12,.8,steel)
    cylinder(x,-.64,1.98,.25,.7,paint)
    for(let j=0;j<6;j++)cylinder(x,-.64,1.79+j*.08,.265,.027,dark)
    cylinder(x,-.64,2.35,.19,.06,base)
    cylinder(x,-.64,2.39,.09,.04,steel)
+   for(let k=0;k<4;k++){
+    const angle=k*Math.PI/2+phase*6
+    cylinder(x+.137*Math.cos(angle),-.64+.137*Math.sin(angle),2.397,.035,.02,dark)
+   }
   })
   ctx.putImageData(pixels,0,0)
  }
@@ -202,5 +212,21 @@ function paperLine(){
   zoom=zoom===1?1.35:1;$('zoom').textContent=zoom===1?'Zoom +':'Zoom −'
  })
  window.addEventListener('resize',queue)
+ function tick(t){
+  if(!running)return
+  if(!c.clientWidth||document.hidden||$('flow').classList.contains('paused')){stopDrive();return}
+  if(t-lastTick>65&&!moving&&!drag){
+   phase+=Math.min(.1,(t-lastTick)/1000)*(Number($('rpm')?.value)||1200)/1200
+   lastTick=t;draw()
+  }
+  requestAnimationFrame(tick)
+ }
+ function stopDrive(){running=false;$('drive').textContent='Run line';draw()}
+ $('drive').onclick=()=>{
+  if(running)return stopDrive()
+  if($('flow').classList.contains('paused'))$('motion').click()
+  running=true;$('drive').textContent='Stop line';requestAnimationFrame(tick)
+ }
+ $('cutaway').onclick=()=>{cutaway=!cutaway;$('cutaway').textContent=cutaway?'Restore':'Cutaway';draw()}
  return {draw,reset(){transition(()=>{isolate(false);camera(0)})}}
 }

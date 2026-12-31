@@ -8,7 +8,7 @@ A paper mill can increase output and still lose money. CoreDynamics compares the
 
 ## Workspace controls
 
-Press **Ctrl K** or **⌘ K** for actions. Keys **1–5** switch views. On a phone use the top-left menu. Choose light or dark mode with the toolbar icon. The production plot supports pointer inspection and left/right keys when focused.
+Press **Ctrl K** or **⌘ K** for actions. Keys **1–9** switch views. On a phone use the top-left menu. Choose light or dark mode with the toolbar icon. The production plot supports pointer inspection and left/right keys when focused.
 
 Orbit the assembly by dragging. Switch the backdrop between water, snow and still, or pause motion. The backdrop is decorative. The animated stage sketches illustrate the paper path and do not measure web speed.
 
@@ -75,3 +75,32 @@ Run `node test.js` and `python test_server.py`. Checks include shutdown behaviou
 Florida Memory, State Archives of Florida · [Pulp preparation, 1947](https://commons.wikimedia.org/wiki/File:Florida_Pulp_and_Paper_Company_mill,_Cantonment,_Florida.jpg) and [Paper machine, circa 1950](https://commons.wikimedia.org/wiki/File:Papermaking_machine_at_a_paper_mill_near_Pensacola.jpg).
 
 Z22 · [Granite Press Roll](https://commons.wikimedia.org/wiki/File:Granite_Press_Roll.JPG), resized, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+## Review branch · operations and design
+
+The public link above remains the previous release until this branch is deployed. Run the review locally with Python. The browser does not require npm or an ML training environment.
+
+| View | Try this | Interpretation |
+|---|---|---|
+| Overview | Run line, Cutaway, Explode | Motion is slowed for illustration. The drive speed control is in Monitor. |
+| Monitor | Replay wear at 1,200 rpm | The constructed fourth harmonic at 80 Hz rises above the 20 Hz shaft signal. FFT uses a 512 Hz sample rate. Temperatures are simulated. |
+| Shaft lab | Pin a steel roller, then change density or dimensions | Surface equivalent stress combines nominal bending and torsion. The colour range rescales per design and excludes shoulder stress concentrations. L10 uses the ball-bearing exponent 3. |
+| Shaft lab → Surface inspection | Load a paper photo and change the threshold | A contrast filter marks local intensity differences. It has no trained defect labels or verified accuracy. |
+| Planner | Select a non-dominated point and vary capex | Enumerates all subsets of up to four proposed changes. It ranks profit and electricity only. Projection assumptions are separate from simulator inputs. Use Print to save a PDF. |
+| Copilot | Preview “downtime 60, rejects 3” | A local parser accepts explicit values. Applying is a separate action. Session history is for review and is not automatically sent to the model. |
+
+### Model evidence
+
+[UCI AI4I 2020](https://doi.org/10.24432/C5HS5C), Stephan Matzka, CC BY 4.0. The synthetic machining benchmark uses five operational inputs. Fit on the first 8,000 rows and evaluate on the final 2,000. No ID, type or failure-mode columns enter either model. Average precision is 0.6834 for random forest and 0.6856 for gradient boosting. Both recover 51.28% of positives at 0.5. The interactive model uses boosting and enumerates 32 feature coalitions over 16 fixed training rows to explain score changes. Synthetic combinations may fall outside the training distribution.
+
+[NASA C-MAPSS FD001 mirror](https://github.com/hankroark/Turbofan-Engine-Degradation/tree/master/CMAPSSData), Saxena and Goebel. For the simulated turbofans, use every third endpoint from each training engine, with elapsed cycles and up to 15 trailing observations averaged per sensor. Evaluate once per test engine at its final observed cycle. The random forest achieves 21.70 cycles MAE versus 39.08 cycles for a constant training median. The browser displays exported predictions, not a general remaining-life predictor. Neither dataset validates performance on paper mills.
+
+To reproduce, install ml-requirements.txt in a separate Python 3.12 environment and run python train.py from this directory. This downloads the datasets to .cache and regenerates bench.js. The main production CSV workflow separately fits its ridge model in the browser.
+
+### Optional desktop features
+
+Run python -m pip install -r desktop-requirements.txt for XLSX, PDF and MQTT support. Open http://127.0.0.1:8080 with server.py running. Saved cases → Local workspace saves versioned simulator and roller snapshots under ~/.coredynamics/workspace.sqlite. A separate comparison export contains daily baseline and current results. XLSX input uses the active sheet and the same first two columns as the CSV template. Use trusted files up to 4 MB. Copilot extracts up to 2,400 characters from page one of a text PDF. Review the excerpt and check the sharing box before sending it.
+
+The optional MQTT client reads one TLS topic on port 8883. Configure MQTT_HOST, MQTT_USER, MQTT_PASSWORD and MQTT_TOPIC in .env. Publish JSON with numeric rpm, temperature (°C) and vibration (mm/s). The display labels stale readings after 30 seconds and ignores retained messages. It never issues commands. Vapi loads the external SDK only on Start call. Use a public key and assistant ID, never a private key. Voice is separate from Gemini and may incur provider charges.
+
+Docker option for local use only: docker build -t coredynamics . then docker run --rm -p 127.0.0.1:8080:8080 -v cd-data:/home/mill/.coredynamics coredynamics. Use --env-file .env before the image name for optional credentials. Do not expose the local development server on a network.

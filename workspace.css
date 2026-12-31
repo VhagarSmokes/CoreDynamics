@@ -155,3 +155,31 @@ input[type=range]{height:24px}
 #mill .atmos select,#mill .atmos button{background:#132031cc;color:#c6dfef;font-size:12px;border:1px solid #394d5c;padding:6px 10px;border-radius:7px}
 #mill .atmos select{margin-left:6px}
 @media(max-width:760px){#mill .atmos select,#mill .atmos button{min-height:38px}}
+.labs{padding-bottom:22px}
+.labs .panel{overflow-wrap:anywhere}
+.labs .panel h2{margin:8px 0 14px}
+.labs .line{flex-wrap:wrap}
+.labs input:not([type=range]),.labs select{max-width:100%;background:var(--chrome);color:var(--text);border:1px solid var(--edge);padding:10px;border-radius:9px}
+.labs input[type=file]{width:100%}
+.labs label{display:block;margin:15px 0}
+.labs b,.labs output{color:var(--mint)}
+.labs svg{width:100%;margin:12px 0}
+.labs button{margin-top:10px}
+.labs .row{display:flex;gap:9px;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--edge);flex-wrap:wrap}
+#sheet{height:auto;cursor:default;margin-top:12px}
+#riskScore{color:var(--hot)}
+#pareto circle{cursor:pointer}
+#candidate{width:100%}
+#logForm{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.atmos{flex-wrap:wrap;gap:6px}
+#rulPlot svg{background:#0b1723;border-radius:9px}
+@media(max-width:760px){.labs .panel{padding:15px}.labs .panel button,.labs select{min-height:42px}#mill .atmos button,#mill .atmos select{padding:6px;font-size:11px}.atmos label{font-size:0}}
+@media print{header,.barUI,button,footer{display:none!important}body{padding:0}.panel{break-inside:avoid}*{print-color-adjust:exact}}
+#desktopTools{margin-top:18px}
+#desktopTools select{min-width:0}
+#assistant details input:not([type=checkbox]){display:block;width:100%;padding:10px;background:var(--chrome);color:var(--text);border:1px solid var(--edge);margin:8px 0;border-radius:8px}
+#assistant details button{margin-top:8px}
+#turns p{overflow-wrap:anywhere}
+#assistant details{padding:10px 0;margin-top:12px}
+#rail{padding-top:16px}
+@media(max-width:420px){#assistant{padding:16px}}

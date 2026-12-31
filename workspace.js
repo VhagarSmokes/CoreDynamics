@@ -17,7 +17,7 @@
  const actions=buttons.map((b,i)=>{
   const name=b.textContent
   b.title=name;b.setAttribute('aria-label',name)
-  b.innerHTML=icon(i)+'<span>'+name+'</span><kbd>'+(i+1)+'</kbd>'
+  b.innerHTML=icon([0,1,2,3,4,8,10,7,5][i])+'<span>'+name+'</span><kbd>'+(i+1)+'</kbd>'
   return [name,()=>b.click()]
  })
  const root=document.documentElement
@@ -44,6 +44,7 @@
  $('menu').onclick=()=>menu(!root.classList.contains('open'))
  document.addEventListener('pointerdown',e=>{if(!e.target.closest('header,#menu'))menu(false)})
  window.showView=i=>{
+  window.refreshLabs?.(i)
   menu(false)
   for(const b of buttons){
    if(+b.dataset.tab===i){$('current').textContent=b.title;b.setAttribute('aria-current','page')}
@@ -82,7 +83,7 @@
   if(document.querySelector('dialog[open]'))return
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('commands').click();return}
   if(e.target.closest('input,select,textarea,[contenteditable]')||e.altKey||e.ctrlKey||e.metaKey)return
-  if(/^[1-5]$/.test(e.key))buttons[+e.key-1].click()
+  if(/^[1-9]$/.test(e.key))buttons[+e.key-1].click()
  })
  window.diagram=i=>{
   const rolls=[[[28,28,10],[70,28,10],[112,28,10],[154,28,10]],[[58,17,14],[58,47,14],[120,17,14],[120,47,14]],[[24,43,17],[56,21,17],[88,43,17],[120,21,17],[152,43,17]],[[48,45,12],[109,31,27]]][i]
