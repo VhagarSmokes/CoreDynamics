@@ -1,0 +1,21 @@
+CoreDynamics 2.0
+https://coredynamics-mill.vercel.app
+
+WINDOWS
+1. Extract the entire ZIP. Install Python 3.10 or newer if necessary.
+2. Double-click start.cmd and leave the terminal open.
+3. Open http://127.0.0.1:8080 in your browser.
+4. Press Ctrl+C in the terminal to stop.
+
+If the py launcher is missing, open a terminal in this folder and run
+python server.py
+
+DEMO
+Overview > Inspect bearing > Run bearing > Explode.
+Monitor > Replay wear to see the simulated vibration spectrum.
+Maintenance ML > Load high-score case to inspect the benchmark model.
+Planner > Choose a point to compare production and electricity.
+
+The demo uses synthetic data. Results are illustrative engineering estimates.
+Gemini, Vapi and MQTT require your own credentials. Keep .env private.
+See README.md for optional packages, model evidence and desktop tools.

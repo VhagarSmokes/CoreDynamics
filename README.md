@@ -76,9 +76,9 @@ Florida Memory, State Archives of Florida · [Pulp preparation, 1947](https://co
 
 Z22 · [Granite Press Roll](https://commons.wikimedia.org/wiki/File:Granite_Press_Roll.JPG), resized, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
-## Review branch · operations and design
+## Operations and design
 
-The public link above remains the previous release until this branch is deployed. Run the review locally with Python. The browser does not require npm or an ML training environment.
+Run locally with Python for desktop tools. The browser does not require npm or an ML training environment.
 
 | View | Try this | Interpretation |
 |---|---|---|
