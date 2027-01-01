@@ -14,10 +14,12 @@
 <div class="heading"><div><small>PROCESS EXPLORER</small><h1>Paper machine</h1></div><div class="actions"><button id="sample">Restore sample</button><button id="template">CSV template</button><button class="dark" id="upload">↑ Import CSV</button><input hidden type="file" id="file" accept=".csv"></div></div>
 
 <div class="duo assembly"><div class="machine">
-<div class="line"><small>ASSEMBLY</small><div class="actions viewtools"><button id="camera">Side view</button><button id="focus">Isolate</button><button id="split">Explode</button><button id="zoom">Zoom +</button><button id="home">Reset</button></div></div>
+<div class="line"><div class="actions"><small id="assemblyLabel">ASSEMBLY</small><button id="bearingMode" aria-pressed="false">Inspect bearing</button></div><div class="actions viewtools"><button id="camera">Side view</button><button id="focus">Isolate</button><button id="split">Explode</button><button id="zoom">Zoom +</button><button id="home">Reset</button></div></div>
 <div class="viewport"><canvas id="weather" aria-hidden="true"></canvas><canvas id="scene" tabindex="0" aria-label="Paper machine. Drag or use arrow keys to orbit."></canvas></div><div class="atmos"><button id="drive">Run line</button><button id="cutaway">Cutaway</button><label>Backdrop <select id="effect"><option value="water">Water flow</option><option value="snow">Snow</option><option value="off">Still</option></select></label><button id="pauseFX">Pause</button></div>
-<div id="stages"></div><div class="micro">DRAG TO ORBIT &nbsp; / &nbsp; SELECT A PART TO INSPECT</div></div>
-<div class="panel inspect"><small id="stageNo"></small><h2 id="stageName"></h2><div id="profile" aria-hidden="true"></div><p id="desc"></p>
+<div id="partList"></div><div id="stages"></div><div class="micro">DRAG TO ORBIT &nbsp; / &nbsp; SELECT A PART TO INSPECT</div></div>
+<div class="panel inspect bearingPanel"><small>BR–01 / BALL BEARING</small><h2 id="partName"></h2><p id="partInfo"></p>
+<label>Playback speed <output id="speedLabel">1×</output><input type="range" id="playRate" min="0.25" max="2" step="0.25" value="1"></label>
+<p>Orange highlights the selected part. Drag to orbit. Use Explode to separate the assembly.</p><p>Illustrative geometry · slowed orbital motion · no load simulation</p></div><div class="panel inspect stagePanel"><small id="stageNo"></small><h2 id="stageName"></h2><div id="profile" aria-hidden="true"></div><p id="desc"></p>
 <div id="trial"><label class="line"><span id="variable"></span><b id="setting"></b></label><input type="range" id="trialRange" aria-labelledby="variable"><div class="line"><span>Daily profit change</span><b id="impact"></b></div></div>
 <div class="actions"><button class="dark" id="applyTrial">Apply to simulator →</button><button onclick="tab(4)">Roller CAD</button></div></div></div>
 <div id="flow" class="panel"><div class="line"><div><h2>Where the tonnes go</h2><p>One simulated day · select a step to edit the operating inputs</p></div><button id="motion">Pause flow</button></div><div id="pipeline"></div></div><div class="line history"><h2>Production history</h2><p id="source"></p></div><div id="kpis"></div>

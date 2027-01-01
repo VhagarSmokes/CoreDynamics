@@ -104,3 +104,7 @@ Run python -m pip install -r desktop-requirements.txt for XLSX, PDF and MQTT sup
 The optional MQTT client reads one TLS topic on port 8883. Configure MQTT_HOST, MQTT_USER, MQTT_PASSWORD and MQTT_TOPIC in .env. Publish JSON with numeric rpm, temperature (°C) and vibration (mm/s). The display labels stale readings after 30 seconds and ignores retained messages. It never issues commands. Vapi loads the external SDK only on Start call. Use a public key and assistant ID, never a private key. Voice is separate from Gemini and may incur provider charges.
 
 Docker option for local use only: docker build -t coredynamics . then docker run --rm -p 127.0.0.1:8080:8080 -v cd-data:/home/mill/.coredynamics coredynamics. Use --env-file .env before the image name for optional credentials. Do not expose the local development server on a network.
+
+## Bearing inspection
+
+Choose **Inspect bearing** on Overview. Drag to orbit, select a race, cage or ball, and use **Explode** to separate the parts. **Restore** replaces the cutaway sector. **Run bearing** animates the shaft and cage at a slowed illustrative rate. The ideal no-slip orbit uses a stationary outer ring and zero contact angle. No contact forces, individual ball spin or tolerances are solved. Return to **Paper line** for the moving web and take-up reel.

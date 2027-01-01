@@ -183,3 +183,13 @@ input[type=range]{height:24px}
 #assistant details{padding:10px 0;margin-top:12px}
 #rail{padding-top:16px}
 @media(max-width:420px){#assistant{padding:16px}}
+#partList,.assembly .bearingPanel,.assembly.bearing #stages,.assembly.bearing .stagePanel,.bearing #focus{display:none}
+.assembly.bearing .bearingPanel{display:block;align-content:center}
+.assembly.bearing #partList{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+#mill #partList button[aria-pressed=true],#mill #bearingMode{background:#ffac4d;color:#151e29}
+#mill .bearing #bearingMode{background:#243749;color:white}
+#mill #bearingMode,#mill #partList button{font-size:12px;padding:8px 10px}
+#mill .bearing .viewtools{grid-template-columns:repeat(4,1fr)}
+#speedLabel{float:right;color:var(--mint)}
+@media(max-width:760px){#mill #partList button,#mill #bearingMode{padding:8px 5px;min-height:38px;font-size:11px}}
+#mill .assembly.bearing #stages{display:none}
