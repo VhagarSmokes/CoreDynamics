@@ -1,0 +1,195 @@
+:root{--rail:211px;--chrome:#0d1218;--edge:#263039;--card:#141c25;--dim:#a6b5c4;--hot:#ffab57;--glass:#0c121bea;--hover:#223041;--bg:#090e14}
+:root.compact{--rail:68px}
+body{padding-left:var(--rail);background:var(--bg);font-family:Inter,"Segoe UI",Arial,sans-serif}
+.skip{position:fixed;top:-90px;z-index:30;padding:12px;background:var(--card);color:var(--text)}
+.skip:focus{top:12px}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+header{position:fixed;inset:0 auto 0 0;width:var(--rail);border-right:1px solid var(--edge);background:var(--chrome);z-index:9;overflow:auto}
+header .top{display:flex;width:100%;height:auto;flex-direction:column;padding:0;align-items:stretch;gap:0}
+header .brand{height:68px;padding:0 17px;border-bottom:1px solid var(--edge);font-size:20px;color:var(--text)}
+header .brand svg{flex:none}
+#fold{order:4;margin:16px 12px;border:0;display:flex;align-items:center;gap:11px;background:none;color:var(--dim)}
+#fold:after{content:'Collapse';font-weight:400}
+#rail{display:grid;height:auto;gap:6px;padding:26px 12px;border-bottom:1px solid var(--edge);margin:0;grid-template-columns:1fr}
+#rail button{display:flex;align-items:center;gap:11px;border-radius:9px;border:1px solid transparent;text-align:left;padding:12px 11px;font-size:13px;color:var(--dim);background:none;height:auto}
+#rail button:hover,#matches button:hover,#fold:hover{background:var(--hover);color:var(--text)}
+#rail .active{color:var(--hot);background:#ff983b12;border-color:#ff983b3b}
+kbd{font:11px monospace;color:var(--dim);margin-left:auto;opacity:.85}
+.barUI{position:sticky;top:0;display:flex;align-items:center;gap:9px;padding:0 3.5%;height:68px;background:var(--glass);backdrop-filter:blur(18px);border-bottom:1px solid var(--edge);z-index:5}
+.crumb{font-size:12px;color:var(--dim);margin-right:auto}
+.crumb b{color:var(--text)}
+.barUI button{display:inline-flex;align-items:center;padding:8px 11px;height:36px;gap:10px;font-size:12px}
+.barUI #theme,.barUI #expand,.barUI #menu{padding:7px;background:none;color:var(--dim);border-color:transparent}
+.barUI #menu{display:none}
+#commands{color:var(--dim);font-weight:400;background:var(--chrome)}
+#commands kbd{border:1px solid var(--edge);padding:2px 4px;border-radius:4px}
+#palette{width:min(465px,94vw);padding:16px}
+#filter{background:transparent;border:0;padding:10px;font:inherit;width:100%;color:inherit}
+#matches{padding-top:10px;display:grid;gap:4px}
+#matches button{text-align:left;border:0;background:var(--chrome)}
+main.wrap{width:93%;max-width:1490px;min-width:0}
+#work>section:not([hidden]){animation:enter .22s ease-out}
+@keyframes enter{from{opacity:.35;transform:translateY(4px)}}
+#mill .heading h1{font-size:clamp(29px,3vw,40px)}
+#mill .assembly{grid-template-columns:minmax(0,1fr) minmax(308px,32%);background:var(--card)}
+#mill .assembly .machine{display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+#mill .inspect{padding:23px;background:var(--card);color:var(--text)}
+#profile{color:var(--mint);margin-top:8px;background:linear-gradient(90deg,transparent,#5ad7d508,transparent)}
+#profile svg{width:100%;height:62px;display:block}
+#mill .inspect p{min-height:0;color:var(--dim);font-size:14px}
+#mill .inspect .actions{flex-wrap:wrap}
+#mill .inspect button{font-size:12px;padding:10px}
+#mill .inspect button:not(.dark){color:var(--text);border-color:var(--edge)}
+#scene{height:clamp(245px,24vw,395px)}
+#trial .line{flex-wrap:wrap;gap:5px}
+#plot{cursor:crosshair}
+#plot .point{stroke:var(--text);stroke-width:3;r:6px}
+#plot+output{display:block;color:var(--text);font:13px monospace;margin:0 0 12px}
+#toast:not(:empty){z-index:16;color:white}
+#flow,.panel,.machine{min-width:0}
+#comparison b{overflow-wrap:anywhere}
+#settings,.actions{flex-wrap:wrap}
+#mill .assembly .micro{color:#acc1d4}
+#mill .viewtools{gap:4px}
+#mill .viewtools button{font-size:11px;padding:8px}
+#mill #stages button{padding:9px 12px}
+#sim .heading{flex-wrap:wrap}
+#design button{margin:3px 0}
+#design .machine,#design .machine small,#design #mass,.hero,.hero small,#diff{color:#edf5fa}
+#design .machine button{background:#182736;color:white}
+#mill .assembly .machine{color:#fff}
+#design .machine,#mill .machine{color-scheme:dark}
+#mill .assembly .machine small{color:#ffb76c}
+#mill .machine button:not(.chosen){color:#eff7ff}
+#mill .machine button:hover{border-color:#ffae60;background:#293f58;color:white}
+.day{color-scheme:light;--bg:#eff3f6;--card:#fff;--edge:#d5dfe7;--chrome:#fafcfe;--glass:#ffffffeb;--text:#172432;--dim:#4d6172;--hot:#a74405;--mint:#006b63;--hover:#e4ecf3}
+.day button,.day select,.day #name,.day input[type=number],.day #assistant textarea{background:#f5f8fb;color:var(--text);border-color:var(--edge)}
+.day button:hover{background:#dfe8f0;color:#142433}
+.day .dark,.day #mill .inspect .dark,.day .machine .chosen{background:#ffad59;color:#191f27;border-color:#ed9a42}
+.day #copilot,.day #tag{background:#d9f5ef;color:#00574f;border-color:#9eddd3}
+.day #trial,.day #pipeline button{background:#f3f7fa;color:var(--text);border-color:var(--edge)}
+.day #pipeline rect:first-child{fill:#d8e1ea}
+.day #pipeline rect:nth-child(2){filter:brightness(.73)}
+.day #chart text,.day #plot text,.day #drawing text,.day #bend text{fill:#344960}
+.day #plot rect{fill:#fff1e0}
+.day #chart path[stroke="#e1e8e3"],.day #plot path[stroke="#dce4de"]{stroke:#ccd7e0}
+.day #plot polyline,.day #chart path[stroke="#56dfcd"],.day #bend polyline{filter:brightness(.62)}
+.day #plot circle{filter:brightness(.67)}
+.day #mill .legend span{color:#354859!important}
+.day #mill .viewtools button{background:#192b3c}
+.day #rail button{background:transparent}
+.day #rail .active{background:#fff0df}
+.day #rail button:hover{background:#e8eef3}
+.day #stages .chosen{background:#ffab57;color:#161b22}
+.day .hero{color:white}
+@media(min-width:1101px){
+.compact .brand{font-size:0;gap:0}
+.compact #rail span,.compact #rail kbd,.compact #fold:after{display:none}
+.compact #rail button,.compact #fold{padding:12px;justify-content:center}
+}
+@media(max-width:1100px){
+body{padding:0}
+header{display:none;top:58px;width:213px;box-shadow:0 10px 40px #0006}
+.open header{display:block}
+#fold{display:none}
+.barUI{height:58px}
+.barUI #menu{display:flex}
+.crumb{font-size:0}
+.crumb:before{content:"CoreDynamics";font-weight:700;color:var(--text);font-size:17px;letter-spacing:-.6px}
+}
+@media(max-width:970px){
+#mill .assembly{grid-template-columns:1fr}
+#profile{float:right;width:29%;margin:0 0 6px 10px}
+#trial{clear:both}
+#scene{height:clamp(180px,43vw,360px)}
+#mill .inspect{padding:17px}
+}
+@media(max-width:760px){
+#commands{font-size:0;gap:0;padding:6px;border:0;background:none}
+#commands kbd,.barUI #export{display:none}
+.barUI{gap:2px;padding:0 2%}
+#mill .viewtools button{padding:7px 5px}
+#mill #stages button{padding:9px 6px}
+.crumb:before{font-size:15px}
+#mill .assembly .micro{font-size:9px}
+#mill .heading{margin:17px 0}
+#mill .machine{padding:12px}
+#copilot{padding:7px}
+#mill .inspect h2{font-size:24px}
+#mill .inspect p{font-size:13px}
+#comparison .line{font-size:11px}
+}
+@media(max-width:375px){.barUI #expand{display:none}.barUI #theme,.barUI #menu{padding:5px}#mill #stages button{font-size:10px}}
+.wide header{display:none}
+.wide body{padding:0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#profile .spoke{animation:spin 3s linear infinite}
+#profile g:nth-of-type(even) .spoke{animation-direction:reverse}
+#profile svg>path:last-child{stroke-dasharray:15 3;animation:feed 1.8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes feed{to{stroke-dashoffset:-72}}
+.still #profile *{animation-play-state:paused}
+@media(prefers-reduced-motion:no-preference){
+#matches button,#rail button{transition:color .18s,background-color .18s}
+dialog[open]{animation:enter .2s ease-out}
+#distribution i{transition:height .25s}
+}
+@media(max-width:760px){
+.barUI button,#mill .viewtools button,#mill #stages button,#mill .actions button,#design button,#rail button{min-height:40px}
+#mill .viewtools{display:grid;grid-template-columns:repeat(5,1fr);width:100%}
+#mill .viewtools button{font-size:11px;padding:6px 1px}
+#mill .machine .line{gap:9px}
+#mill #stages{display:grid;grid-template-columns:repeat(4,1fr)}
+#mill #stages button{padding:5px 1px}
+input[type=range]{height:24px}
+#sim input[type=number]{font-size:16px}
+#mill .machine .micro{line-height:1.5}
+#rail button{min-height:46px}
+#mill #trial{padding:12px}
+#scene{touch-action:pan-y}
+#work{padding-bottom:env(safe-area-inset-bottom)}
+}
+.viewport{position:relative;isolation:isolate}
+#weather{position:absolute;inset:0;height:100%;width:100%;pointer-events:none;z-index:-1}
+.atmos{display:flex;align-items:center;justify-content:space-between;margin:3px 0 12px;font-size:12px;color:#bbcbdc}
+#mill .atmos select,#mill .atmos button{background:#132031cc;color:#c6dfef;font-size:12px;border:1px solid #394d5c;padding:6px 10px;border-radius:7px}
+#mill .atmos select{margin-left:6px}
+@media(max-width:760px){#mill .atmos select,#mill .atmos button{min-height:38px}}
+.labs{padding-bottom:22px}
+.labs .panel{overflow-wrap:anywhere}
+.labs .panel h2{margin:8px 0 14px}
+.labs .line{flex-wrap:wrap}
+.labs input:not([type=range]),.labs select{max-width:100%;background:var(--chrome);color:var(--text);border:1px solid var(--edge);padding:10px;border-radius:9px}
+.labs input[type=file]{width:100%}
+.labs label{display:block;margin:15px 0}
+.labs b,.labs output{color:var(--mint)}
+.labs svg{width:100%;margin:12px 0}
+.labs button{margin-top:10px}
+.labs .row{display:flex;gap:9px;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--edge);flex-wrap:wrap}
+#sheet{height:auto;cursor:default;margin-top:12px}
+#riskScore{color:var(--hot)}
+#pareto circle{cursor:pointer}
+#candidate{width:100%}
+#logForm{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.atmos{flex-wrap:wrap;gap:6px}
+#rulPlot svg{background:#0b1723;border-radius:9px}
+@media(max-width:760px){.labs .panel{padding:15px}.labs .panel button,.labs select{min-height:42px}#mill .atmos button,#mill .atmos select{padding:6px;font-size:11px}.atmos label{font-size:0}}
+@media print{header,.barUI,button,footer{display:none!important}body{padding:0}.panel{break-inside:avoid}*{print-color-adjust:exact}}
+#desktopTools{margin-top:18px}
+#desktopTools select{min-width:0}
+#assistant details input:not([type=checkbox]){display:block;width:100%;padding:10px;background:var(--chrome);color:var(--text);border:1px solid var(--edge);margin:8px 0;border-radius:8px}
+#assistant details button{margin-top:8px}
+#turns p{overflow-wrap:anywhere}
+#assistant details{padding:10px 0;margin-top:12px}
+#rail{padding-top:16px}
+@media(max-width:420px){#assistant{padding:16px}}
+#partList,.assembly .bearingPanel,.assembly.bearing #stages,.assembly.bearing .stagePanel,.bearing #focus{display:none}
+.assembly.bearing .bearingPanel{display:block;align-content:center}
+.assembly.bearing #partList{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+#mill #partList button[aria-pressed=true],#mill #bearingMode{background:#ffac4d;color:#151e29}
+#mill .bearing #bearingMode{background:#243749;color:white}
+#mill #bearingMode,#mill #partList button{font-size:12px;padding:8px 10px}
+#mill .bearing .viewtools{grid-template-columns:repeat(4,1fr)}
+#speedLabel{float:right;color:var(--mint)}
+@media(max-width:760px){#mill #partList button,#mill #bearingMode{padding:8px 5px;min-height:38px;font-size:11px}}
+#mill .assembly.bearing #stages{display:none}

@@ -6,7 +6,7 @@ const stages=[
 ]
 let selected=1
 function inspect(i){
- selected=i
+ selected=i;window.diagram?.(i)
  $('stageNo').textContent='STAGE 0'+(i+1)+' / 04'
  $('stageName').textContent=stages[i][0]
  $('desc').textContent=stages[i][1]

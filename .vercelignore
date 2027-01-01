@@ -5,6 +5,15 @@ README.md
 design.py
 
 .env*
-server.mjs
 start.cmd
-api-test.mjs
+
+server.py
+roller.cpp
+test_server.py
+*.so
+*.dll
+
+local_tools.py
+train.py
+.cache
+Dockerfile

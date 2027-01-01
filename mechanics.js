@@ -71,3 +71,29 @@ else{
  $('stl').onclick=()=>download('CoreRoll-mm.stl',rollMesh(values()))
  window.updateBeam()
 }
+
+if(typeof window!=='undefined'){
+ const drawBeam=window.updateBeam
+ let pending,requestId=0
+ window.updateBeam=()=>{
+  drawBeam()
+  const id=++requestId
+  clearTimeout(pending)
+  const out=$('independent')
+  out.textContent=''
+  if(location.protocol==='file:')return
+  pending=setTimeout(async()=>{
+   const dimensions=values(),load=+$('lineLoad').value
+   try{
+    const res=await fetch('/api/beam?v='+[...dimensions,load].join(','))
+    const data=await res.json()
+    if(id!==requestId)return
+    if(!Number.isFinite(data.mm))throw Error()
+    const error=Math.abs(data.mm-solveRoll(dimensions,load).peak)
+    out.textContent=data.solver+' virtual work · '+data.mm.toFixed(5)+' mm · '+(error<1e-5?'matches FEM within 0.00001 mm':'check discrepancy')
+   }catch{if(id===requestId)out.textContent='Independent check unavailable. Browser FEM still active.'}
+  },160)
+ }
+ $('lineLoad').oninput=window.updateBeam
+ window.updateBeam()
+}

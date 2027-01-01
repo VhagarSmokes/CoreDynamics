@@ -1,10 +1,18 @@
-# CoreDynamics
+# CoreDynamics &nbsp; · &nbsp; Paper Machine Lab
 
-[Open CoreDynamics](https://coredynamics-mill.vercel.app) · [Mobile view](docs/mobile.png)
+![Bearing cutaway and engineering controls](preview.jpg)
+
+**[Launch interactive demo](https://coredynamics-mill.vercel.app)** &nbsp; · &nbsp; [Quick start](START-HERE.txt) &nbsp; · &nbsp; [Mobile view](docs/mobile.png) &nbsp; · &nbsp; [Model evidence](#model-evidence)
 
 A paper mill can increase output and still lose money. CoreDynamics compares the economics of recovering machine time, reducing rejects and cutting energy consumption over one production day.
 
-![Paper line assembly and simulated mass balance](docs/dashboard.png)
+> **Try it in 30 seconds** &nbsp; Select **Inspect bearing**, start rotation and choose **Explode**. Return to the line to test a change in production cost.
+
+## Workspace controls
+
+Press **Ctrl K** or **⌘ K** for actions. Keys **1–9** switch views. On a phone use the top-left menu. Choose light or dark mode with the toolbar icon. The production plot supports pointer inspection and left/right keys when focused.
+
+Orbit the assembly by dragging. Switch the backdrop between water, snow and still, or pause motion. The backdrop is decorative. The animated stage sketches illustrate the paper path and do not measure web speed.
 
 ## Explore the line
 
@@ -32,14 +40,18 @@ Gross production is scheduled running time multiplied by throughput. Fibre, stea
 
 ## Run locally
 
-Use Node.js 22 or 24. No install step is required. On Windows, extract the ZIP and double-click `start.cmd`. On macOS or Linux, run the following from the project root on first setup.
+Use Python 3.10 or newer. The server uses only the standard library. On Windows, extract the ZIP and double-click `start.cmd`. On macOS or Linux, run the following from the project root on first setup.
 
 ```sh
 cp -n .env.example .env
-node --env-file=.env server.mjs
+python3 server.py
 ```
 
-Open [127.0.0.1:8080](http://127.0.0.1:8080). Press Ctrl+C to stop. The local server exposes only the app assets and the copilot route. Do not serve this directory with a generic static server if you keep credentials here.
+Open [127.0.0.1:8080](http://127.0.0.1:8080). Press Ctrl+C to stop. The local server serves allowlisted app assets, the beam check and the copilot route. Do not serve this directory with a generic static server if you keep credentials here.
+
+### Independent beam check
+
+The browser computes finite-element results locally. The Python backend checks midspan deflection independently by virtual work. Only the four dimensions and load go to this endpoint. An optional C++17 kernel implements the same check. Build before starting Python on Linux with `g++ -O2 -shared -fPIC roller.cpp -o roller.so` or from the Visual Studio developer prompt on Windows with `cl /LD /O2 roller.cpp /Fe:roller.dll`. Leave the binary out for the standard Python path. The browser still uses JavaScript for rendering, offline calculations and local machine learning.
 
 ## Gemini copilot
 
@@ -58,10 +70,43 @@ The public endpoint is open to visitors once configured. The in-memory limiter a
 
 ## Verification
 
-Run `node test.js` and `node api-test.mjs`. Checks include shutdown behaviour, CSV validation, forecast benchmarks, a synthetic spike, fixed-seed stress trials, beam symmetry and the classical simply supported uniform beam solution. Gemini tests use a mocked provider. No API key is required.
+Run `node test.js` and `python test_server.py`. Checks include shutdown behaviour, CSV validation, forecast benchmarks, a synthetic spike, fixed-seed stress trials, beam symmetry and the classical simply supported uniform beam solution. Gemini tests use a mocked provider. No API key is required.
 
 ## Photography
 
 Florida Memory, State Archives of Florida · [Pulp preparation, 1947](https://commons.wikimedia.org/wiki/File:Florida_Pulp_and_Paper_Company_mill,_Cantonment,_Florida.jpg) and [Paper machine, circa 1950](https://commons.wikimedia.org/wiki/File:Papermaking_machine_at_a_paper_mill_near_Pensacola.jpg).
 
 Z22 · [Granite Press Roll](https://commons.wikimedia.org/wiki/File:Granite_Press_Roll.JPG), resized, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+## Operations and design
+
+Run locally with Python for desktop tools. The browser does not require npm or an ML training environment.
+
+| View | Try this | Interpretation |
+|---|---|---|
+| Overview | Run line, Cutaway, Explode | Motion is slowed for illustration. The drive speed control is in Monitor. |
+| Monitor | Replay wear at 1,200 rpm | The constructed fourth harmonic at 80 Hz rises above the 20 Hz shaft signal. FFT uses a 512 Hz sample rate. Temperatures are simulated. |
+| Shaft lab | Pin a steel roller, then change density or dimensions | Surface equivalent stress combines nominal bending and torsion. The colour range rescales per design and excludes shoulder stress concentrations. L10 uses the ball-bearing exponent 3. |
+| Shaft lab → Surface inspection | Load a paper photo and change the threshold | A contrast filter marks local intensity differences. It has no trained defect labels or verified accuracy. |
+| Planner | Select a non-dominated point and vary capex | Enumerates all subsets of up to four proposed changes. It ranks profit and electricity only. Projection assumptions are separate from simulator inputs. Use Print to save a PDF. |
+| Copilot | Preview “downtime 60, rejects 3” | A local parser accepts explicit values. Applying is a separate action. Session history is for review and is not automatically sent to the model. |
+
+### Model evidence
+
+[UCI AI4I 2020](https://doi.org/10.24432/C5HS5C), Stephan Matzka, CC BY 4.0. The synthetic machining benchmark uses five operational inputs. Fit on the first 8,000 rows and evaluate on the final 2,000. No ID, type or failure-mode columns enter either model. Average precision is 0.6834 for random forest and 0.6856 for gradient boosting. Both recover 51.28% of positives at 0.5. The interactive model uses boosting and enumerates 32 feature coalitions over 16 fixed training rows to explain score changes. Synthetic combinations may fall outside the training distribution.
+
+[NASA C-MAPSS FD001 mirror](https://github.com/hankroark/Turbofan-Engine-Degradation/tree/master/CMAPSSData), Saxena and Goebel. For the simulated turbofans, use every third endpoint from each training engine, with elapsed cycles and up to 15 trailing observations averaged per sensor. Evaluate once per test engine at its final observed cycle. The random forest achieves 21.70 cycles MAE versus 39.08 cycles for a constant training median. The browser displays exported predictions, not a general remaining-life predictor. Neither dataset validates performance on paper mills.
+
+To reproduce, install ml-requirements.txt in a separate Python 3.12 environment and run python train.py from this directory. This downloads the datasets to .cache and regenerates bench.js. The main production CSV workflow separately fits its ridge model in the browser.
+
+### Optional desktop features
+
+Run python -m pip install -r desktop-requirements.txt for XLSX, PDF and MQTT support. Open http://127.0.0.1:8080 with server.py running. Saved cases → Local workspace saves versioned simulator and roller snapshots under ~/.coredynamics/workspace.sqlite. A separate comparison export contains daily baseline and current results. XLSX input uses the active sheet and the same first two columns as the CSV template. Use trusted files up to 4 MB. Copilot extracts up to 2,400 characters from page one of a text PDF. Review the excerpt and check the sharing box before sending it.
+
+The optional MQTT client reads one TLS topic on port 8883. Configure MQTT_HOST, MQTT_USER, MQTT_PASSWORD and MQTT_TOPIC in .env. Publish JSON with numeric rpm, temperature (°C) and vibration (mm/s). The display labels stale readings after 30 seconds and ignores retained messages. It never issues commands. Vapi loads the external SDK only on Start call. Use a public key and assistant ID, never a private key. Voice is separate from Gemini and may incur provider charges.
+
+Docker option for local use only: docker build -t coredynamics . then docker run --rm -p 127.0.0.1:8080:8080 -v cd-data:/home/mill/.coredynamics coredynamics. Use --env-file .env before the image name for optional credentials. Do not expose the local development server on a network.
+
+## Bearing inspection
+
+Choose **Inspect bearing** on Overview. Drag to orbit, select a race, cage or ball, and use **Explode** to separate the parts. **Restore** replaces the cutaway sector. **Run bearing** animates the shaft and cage at a slowed illustrative rate. The ideal no-slip orbit uses a stationary outer ring and zero contact angle. No contact forces, individual ball spin or tolerances are solved. Return to **Paper line** for the moving web and take-up reel.

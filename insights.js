@@ -50,7 +50,7 @@ else{
  }
  function snapshot(){
   const r=calc(a)
-  return {simulation:{inputs:a,profitINR:r.profit,baselineProfitINR:calc(base).profit,gross_t:r.gross,saleable_t:r.sale,electricity_kWh:r.energy,improvements:options(a).map(o=>[o.label,o.gain])},roller:{dimensions_mm:values(),beam:$('beamText').textContent,faceLoad_kN_m:+$('lineLoad').value},history:$('shareHistory').checked?historySummary:'withheld'}
+  return {untrustedManual:$('includeText').checked?$('excerpt').value:undefined,simulation:{inputs:a,profitINR:r.profit,baselineProfitINR:calc(base).profit,gross_t:r.gross,saleable_t:r.sale,electricity_kWh:r.energy,improvements:options(a).map(o=>[o.label,o.gain])},roller:{dimensions_mm:values(),beam:$('beamText').textContent,faceLoad_kN_m:+$('lineLoad').value},history:$('shareHistory').checked?historySummary:'withheld'}
  }
  const status=$('aiStatus'),button=$('askAI')
  async function check(){
@@ -68,11 +68,17 @@ else{
  $('questionForm').onsubmit=async e=>{
   e.preventDefault()
   if(button.disabled)return
+  const asked=$('question').value
   button.disabled=true
   $('answer').textContent='Reviewing the scenario…'
   try{
    const r=await fetch('/api/copilot',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({question:$('question').value,summary:snapshot()}),signal:AbortSignal.timeout(30000)})
    const data=await r.json()
+   if(data.answer){
+    const para=document.createElement('p')
+    para.textContent=asked+' — '+data.answer
+    $('turns').prepend(para)
+   }
    $('answer').textContent=data.answer||data.error||'No response.'
   }catch{$('answer').textContent='Connection failed. Try again.'}
   finally{button.disabled=false}

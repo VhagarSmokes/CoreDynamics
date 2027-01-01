@@ -1,0 +1,6 @@
+.env*
+*.so
+*.dll
+.cache
+.git
+**/__pycache__
