@@ -1,10 +1,12 @@
-# CoreDynamics
+# CoreDynamics &nbsp; · &nbsp; Paper Machine Lab
 
-[Open CoreDynamics](https://coredynamics-mill.vercel.app) · [Mobile view](docs/mobile.png)
+![Bearing cutaway and engineering controls](preview.jpg)
+
+**[Launch interactive demo](https://coredynamics-mill.vercel.app)** &nbsp; · &nbsp; [Quick start](START-HERE.txt) &nbsp; · &nbsp; [Mobile view](docs/mobile.png) &nbsp; · &nbsp; [Model evidence](#model-evidence)
 
 A paper mill can increase output and still lose money. CoreDynamics compares the economics of recovering machine time, reducing rejects and cutting energy consumption over one production day.
 
-![Paper line assembly and simulated mass balance](docs/dashboard.png)
+> **Try it in 30 seconds** &nbsp; Select **Inspect bearing**, start rotation and choose **Explode**. Return to the line to test a change in production cost.
 
 ## Workspace controls
 

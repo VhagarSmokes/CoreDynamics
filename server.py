@@ -8,7 +8,7 @@ from api import beam, copilot
 
 ROOT=Path(__file__).resolve().parent
 ASSETS=set('index.html extras.js bench.js labs.js workspace.css workspace.js app.js model.js forecast.js line.js studio.js dashboard.js experiments.js mechanics.js insights.js night.css style.css roll.svg Roller.step Gra.jpg Pap.jpg Flo.jpg'.split())
-TYPES={'css':'text/css','js':'text/javascript','svg':'image/svg+xml','jpg':'image/jpeg','html':'text/html','step':'application/step'}
+TYPES={'ico':'image/x-icon','css':'text/css','js':'text/javascript','svg':'image/svg+xml','jpg':'image/jpeg','html':'text/html','step':'application/step'}
 
 
 class Local(copilot.handler):
